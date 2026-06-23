@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  button { font: inherit; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: #c9c3b3; border-radius: 6px; }
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#d6d2c6;font-family:'Patrick Hand',cursive;color:#34322b;font-size:15px">
+
+  <!-- ======================= CONTROL BAR ======================= -->
+  <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 20px;background:#cfcabb;border-bottom:2px solid #3a372f">
+    <span style="font-family:'Patrick Hand SC',cursive;font-size:18px;letter-spacing:1px">ATHENS · WIREFRAMES</span>
+    <span style="font-family:'Caveat',cursive;color:#2f5d8c;font-size:18px">low-fidelity · clickable prototype</span>
+    <span style="flex:1"></span>
+    <span style="font-size:13px;color:#6f6a5d">Viewing</span>
+    <span style="font-family:'Patrick Hand',cursive;font-size:14px;border:1.5px solid #b9b4a6;border-radius:20px;padding:2px 12px;background:#f7f5ef">{{ screenLabel }}</span>
+    <button onClick="{{ toggleArchon }}" style="display:flex;align-items:center;gap:7px;border:2px solid #3a372f;border-radius:12px;padding:6px 12px;background:#f7f5ef;cursor:pointer;font-size:14px;color:#34322b"><svg width="13" height="14" viewBox="0 0 14 16" fill="none" stroke="#34322b" stroke-width="1.7"><rect x="2.5" y="7" width="9" height="6.5" rx="1.5"></rect><path d="M4.3 7 V4.7 a2.7 2.7 0 0 1 5.4 0 V7"></path></svg>Archon view<sc-if value="{{ isArchon }}"><span style="width:8px;height:8px;border-radius:50%;background:#b5532f"></span></sc-if></button>
+    <div style="display:flex;gap:4px;border:2px solid #3a372f;border-radius:12px;padding:4px;background:#f7f5ef">
+      <button onClick="{{ setDesktop }}" style="display:flex;align-items:center;gap:6px;background:transparent;border:none;border-radius:8px;padding:5px 12px;cursor:pointer;font-size:14px;color:#34322b">
+        <sc-if value="{{ isDesktop }}"><span style="width:8px;height:8px;border-radius:50%;background:#2f5d8c"></span></sc-if>
+        Desktop
+      </button>
+      <button onClick="{{ setMobile }}" style="display:flex;align-items:center;gap:6px;background:transparent;border:none;border-radius:8px;padding:5px 12px;cursor:pointer;font-size:14px;color:#34322b">
+        <sc-if value="{{ isMobile }}"><span style="width:8px;height:8px;border-radius:50%;background:#2f5d8c"></span></sc-if>
+        Mobile
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================= STAGE / FRAME ======================= -->
+  <div style="display:flex;justify-content:center;padding:26px 18px 48px">
+    <div style="{{ frameWrap }}">
+      <div style="background:#f7f5ef;border:2.5px solid #3a372f;border-radius:18px;overflow:hidden;box-shadow:7px 9px 0 rgba(58,55,47,.15)">
+
+        <!-- faux chrome -->
+        <sc-if value="{{ isDesktop }}">
+          <div style="display:flex;align-items:center;gap:7px;padding:8px 13px;background:#e7e2d6;border-bottom:2px solid #3a372f">
+            <span style="width:11px;height:11px;border-radius:50%;border:2px solid #3a372f"></span>
+            <span style="width:11px;height:11px;border-radius:50%;border:2px solid #3a372f"></span>
+            <span style="width:11px;height:11px;border-radius:50%;border:2px solid #3a372f"></span>
+            <div style="flex:1;max-width:360px;margin-left:10px;font-size:12px;color:#6f6a5d;background:#f7f5ef;border:1.5px solid #b9b4a6;border-radius:20px;padding:3px 13px">athens.polis ▸ {{ screenLabel }}</div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ isMobile }}">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:7px 18px 5px;background:#f1ece0">
+            <span style="font-size:12px">9:41</span>
+            <span style="width:58px;height:13px;background:#3a372f;border-radius:0 0 12px 12px"></span>
+            <span style="font-size:12px;letter-spacing:1px">▮▮▮ ◳</span>
+          </div>
+        </sc-if>
+
+        <!-- APP -->
+        <div style="display:flex;flex-direction:column;min-height:728px;background:#f7f5ef">
+
+          <!-- TOPBAR -->
+          <div style="display:flex;align-items:center;gap:12px;padding:11px 16px;border-bottom:2px solid #3a372f;background:#f1ece0">
+            <sc-if value="{{ isMobile }}">
+              <button onClick="{{ go_menu }}" style="background:transparent;border:2px solid #34322b;border-radius:8px 5px 9px 5px/5px 9px 5px 8px;width:34px;height:32px;cursor:pointer;font-size:16px;line-height:1">≡</button>
+            </sc-if>
+            <span style="display:flex;align-items:center;gap:8px">
+              <svg width="30" height="24" viewBox="0 0 40 32" fill="none" stroke="#34322b" stroke-width="2.4" stroke-linejoin="round"><path d="M3 13 L20 3 L37 13 Z"></path><path d="M5 13 H35"></path><path d="M8 13 V27 M15 13 V27 M22 13 V27 M29 13 V27"></path><path d="M3.5 27 H36.5"></path></svg>
+              <span style="font-family:'Patrick Hand SC',cursive;font-size:20px;letter-spacing:1.5px">ATHENS</span>
+              <sc-if value="{{ isDesktop }}"><span style="font-family:'Caveat',cursive;color:#6f6a5d;font-size:16px">· the Assembly</span></sc-if>
+            </span>
+            <span style="flex:1"></span>
+            <sc-if value="{{ isDesktop }}">
+              <div style="font-size:13px;color:#6f6a5d;background:#f7f5ef;border:1.5px solid #b9b4a6;border-radius:20px;padding:5px 14px;width:230px">⌕ Search the republic…</div>
+            </sc-if>
+            <span style="display:flex;align-items:center;gap:8px">
+              <span style="width:32px;height:32px;border:2px solid #3a372f;border-radius:9px 6px 10px 6px/6px 10px 6px 9px;background:#d8d3c6;flex:none"></span>
+              <sc-if value="{{ isDesktop }}"><span style="font-size:13px">{{ you.name }}</span></sc-if>
+            </span>
+          </div>
+
+          <!-- BODY: sidebar + content -->
+          <div style="display:flex;flex:1;min-height:0;align-items:stretch">
+
+            <!-- SIDEBAR (desktop) -->
+            <sc-if value="{{ isDesktop }}">
+              <div style="width:236px;flex:none;border-right:2px solid #3a372f;background:#efe9dc;padding:14px 12px;overflow:auto">
+                <div style="border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#f7f1e4;padding:12px;margin-bottom:14px">
+                  <div style="display:flex;align-items:center;gap:10px">
+                    <span style="width:38px;height:38px;border:2px solid #3a372f;border-radius:9px 6px 10px 6px/6px 10px 6px 9px;background:#d8d3c6;flex:none"></span>
+                    <div style="min-width:0">
+                      <div style="font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ you.name }}</div>
+                      <span style="display:inline-flex;align-items:center;gap:4px;border:1.5px solid #c39a3c;background:rgba(195,154,60,.16);color:#7a5e1f;border-radius:20px;padding:1px 9px;font-size:12px;margin-top:2px">{{ you.tier }} ★</span>
+                    </div>
+                  </div>
+                  <div style="margin-top:10px;font-size:12px;color:#6f6a5d">Path to next rank</div>
+                  <div style="height:9px;background:#e3ded2;border:1.5px solid #c9c3b3;border-radius:6px;margin-top:4px;overflow:hidden"><div style="width:46%;height:100%;background:#c39a3c"></div></div>
+                  <button onClick="{{ go_pathway }}" style="background:transparent;border:none;color:#2f5d8c;cursor:pointer;font-size:13px;padding:6px 0 0">View pathway ›</button>
+                </div>
+                <sc-for list="{{ navGroups }}" as="grp" hint-placeholder-count="5">
+                  <sc-if value="{{ grp.title }}"><div style="display:flex;align-items:center;gap:6px;font-family:'Patrick Hand SC',cursive;font-size:12px;letter-spacing:1.5px;color:#8a8473;margin:14px 4px 4px">{{ grp.title }}<sc-if value="{{ grp.admin }}"><span style="border:1.5px solid #b5532f;color:#b5532f;border-radius:9px;padding:0 6px;font-size:9px;letter-spacing:0">Archon only</span></sc-if></div></sc-if>
+                  <sc-for list="{{ grp.items }}" as="it" hint-placeholder-count="4">
+                    <button onClick="{{ it.onClick }}" style="position:relative;display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:none;padding:8px 10px;border-radius:9px;cursor:pointer;font-size:15px;color:#34322b">
+                      <sc-if value="{{ it.active }}"><span style="position:absolute;inset:0;background:rgba(47,93,140,.10);border-radius:9px"></span></sc-if>
+                      <sc-if value="{{ it.active }}"><span style="position:absolute;left:0;top:7px;bottom:7px;width:4px;background:#2f5d8c;border-radius:3px"></span></sc-if>
+                      <span style="position:relative;width:18px;height:18px;border:2px solid #34322b;border-radius:6px 3px 7px 3px/3px 7px 3px 6px;flex:none"></span>
+                      <span style="position:relative;flex:1">{{ it.label }}</span>
+                      <sc-if value="{{ it.star }}"><span style="position:relative;color:#c39a3c">★</span></sc-if>
+                    </button>
+                  </sc-for>
+                </sc-for>
+                <div style="font-family:'Caveat',cursive;color:#8a8473;font-size:15px;margin:16px 6px 4px;border-top:1.5px dashed #c9c3b3;padding-top:10px">For the glory of Athens.</div>
+              </div>
+            </sc-if>
+
+            <!-- CONTENT -->
+            <div style="flex:1;min-width:0;overflow:auto;padding:20px">
+              <div style="max-width:980px;margin:0 auto">
+
+                <!-- ============ HOME / DASHBOARD ============ -->
+                <sc-if value="{{ is_home }}">
+                  <div style="position:relative;border:2px solid #3a372f;border-radius:18px 9px 20px 11px/11px 20px 9px 18px;background:#f1ece0;padding:22px;overflow:hidden;margin-bottom:18px">
+                    <div style="font-size:13px;letter-spacing:3px;color:#8a8473">HEAR YE, HEAR YE</div>
+                    <div style="font-family:'Patrick Hand SC',cursive;font-size:34px;line-height:1.05;margin:6px 0 6px">THE ASSEMBLY OF ATHENS</div>
+                    <div style="max-width:520px;color:#534f45">Citizens' hall of governance, law &amp; honour, where you propose, debate, vote, and rise through the ranks of the polis.</div>
+                    <div style="display:flex;gap:10px;margin-top:15px;flex-wrap:wrap">
+                      <button onClick="{{ go_bills }}" style="background:#2f5d8c;color:#f7f5ef;border:2px solid #284f78;border-radius:11px 7px 13px 7px/7px 13px 7px 11px;padding:9px 16px;cursor:pointer;font-size:15px">Propose a Bill</button>
+                      <button onClick="{{ go_pathway }}" style="background:#fbfaf5;color:#34322b;border:2px solid #3a372f;border-radius:11px 7px 13px 7px/7px 13px 7px 11px;padding:9px 16px;cursor:pointer;font-size:15px">View my Pathway ★</button>
+                    </div>
+                    <div style="position:absolute;right:-8px;bottom:-14px;opacity:.13"><svg width="180" height="150" viewBox="0 0 40 32" fill="none" stroke="#34322b" stroke-width="1.4" stroke-linejoin="round"><path d="M3 13 L20 3 L37 13 Z"></path><path d="M5 13 H35"></path><path d="M8 13 V27 M15 13 V27 M22 13 V27 M29 13 V27"></path><path d="M3.5 27 H36.5"></path></svg></div>
+                  </div>
+
+                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px">
+                    <sc-for list="{{ stats }}" as="st" hint-placeholder-count="4">
+                      <div style="background:#fbfaf5;border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;padding:13px;text-align:center">
+                        <div style="font-family:'Patrick Hand SC',cursive;font-size:26px">{{ st.n }}</div>
+                        <div style="color:#6f6a5d;font-size:13px">{{ st.l }}</div>
+                      </div>
+                    </sc-for>
+                  </div>
+
+                  <sc-if value="{{ showNotes }}"><div style="font-family:'Caveat',cursive;color:#2f5d8c;font-size:18px;margin:0 2px 12px">↳ four pillars of the site, each card jumps into that section</div></sc-if>
+
+                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-bottom:18px">
+                    <sc-for list="{{ categories }}" as="cat" hint-placeholder-count="4">
+                      <div style="background:#fbfaf5;border:2px solid #3a372f;border-radius:16px 8px 18px 10px/10px 18px 8px 16px;padding:16px">
+                        <div style="display:flex;align-items:center;gap:11px;margin-bottom:8px">
+                          <span style="width:36px;height:36px;border:2px solid #34322b;border-radius:9px 5px 10px 5px/5px 10px 5px 9px;background:#efe9db;flex:none"></span>
+                          <div>
+                            <div style="display:flex;align-items:center;gap:7px"><span style="font-family:'Patrick Hand SC',cursive;font-size:20px">{{ cat.name }}</span><sc-if value="{{ cat.admin }}"><span style="border:1.5px solid #b5532f;color:#b5532f;border-radius:9px;padding:0 6px;font-size:10px">Archon</span></sc-if></div>
+                            <div style="color:#6f6a5d;font-size:12px">{{ cat.blurb }}</div>
+                          </div>
+                        </div>
+                        <div style="display:flex;flex-direction:column">
+                          <sc-for list="{{ cat.items }}" as="it" hint-placeholder-count="4">
+                            <button onClick="{{ it.onClick }}" style="text-align:left;background:transparent;border:none;border-top:1.5px dashed #d6d1c3;color:#34322b;cursor:pointer;font-size:15px;padding:7px 2px">› {{ it.label }}</button>
+                          </sc-for>
+                        </div>
+                      </div>
+                    </sc-for>
+                  </div>
+
+                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-bottom:14px">
+                    <div style="border:2px solid #c39a3c;border-radius:16px 8px 18px 10px/10px 18px 8px 16px;background:#faf4e6;padding:16px">
+                      <div style="display:flex;align-items:center;justify-content:space-between">
+                        <span style="font-family:'Patrick Hand SC',cursive;font-size:18px">YOUR PATHWAY ★</span>
+                        <span style="border:1.5px solid #c39a3c;background:rgba(195,154,60,.18);color:#7a5e1f;border-radius:20px;padding:1px 10px;font-size:12px">{{ you.tier }}</span>
+                      </div>
+                      <div style="display:flex;align-items:center;gap:4px;margin:12px 0 10px;flex-wrap:wrap">
+                        <sc-for list="{{ tiers }}" as="tr" hint-placeholder-count="5">
+                          <span style="font-size:12px;color:#6f6a5d;border:1.5px solid #c9c3b3;border-radius:14px;padding:1px 8px;background:#f7f1e4">{{ tr }}</span>
+                          <span style="color:#c9c3b3">›</span>
+                        </sc-for>
+                      </div>
+                      <div style="height:10px;background:#efe6d2;border:1.5px solid #d8c79c;border-radius:6px;overflow:hidden"><div style="width:46%;height:100%;background:#c39a3c"></div></div>
+                      <div style="font-size:13px;color:#6f6a5d;margin-top:6px">{{ pathDone }} of {{ pathTotal }} requirements met for <b>Citizen</b></div>
+                      <button onClick="{{ go_pathway }}" style="margin-top:12px;background:#fbfaf5;border:2px solid #3a372f;border-radius:10px 7px 12px 7px/7px 12px 7px 10px;padding:7px 14px;cursor:pointer;font-size:14px">See requirements ›</button>
+                    </div>
+
+                    <div style="border:2px solid #3a372f;border-radius:16px 8px 18px 10px/10px 18px 8px 16px;background:#fbfaf5;padding:16px">
+                      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+                        <span style="font-family:'Patrick Hand SC',cursive;font-size:18px">ON THE FLOOR</span>
+                        <button onClick="{{ go_bills }}" style="background:transparent;border:none;color:#2f5d8c;cursor:pointer;font-size:13px">all bills ›</button>
+                      </div>
+                      <sc-for list="{{ homeBills }}" as="b" hint-placeholder-count="3">
+                        <button onClick="{{ go_bill }}" style="display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:none;border-top:1.5px dashed #d6d1c3;cursor:pointer;padding:9px 2px">
+                          <span style="flex:1;min-width:0"><span style="display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ b.t }}</span><span style="font-size:12px;color:#8a8473">Sponsor: {{ b.by }}</span></span>
+                          <span style="border:1.5px solid #b9b4a6;border-radius:20px;padding:1px 9px;font-size:12px;color:#534f45;white-space:nowrap">{{ b.st }}</span>
+                        </button>
+                      </sc-for>
+                    </div>
+                  </div>
+
+                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px">
+                    <div style="border:2px solid #3a372f;border-radius:16px 8px 18px 10px/10px 18px 8px 16px;background:#fbfaf5;padding:16px">
+                      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+                        <span style="font-family:'Patrick Hand SC',cursive;font-size:18px">UPCOMING</span>
+                        <button onClick="{{ go_leaderboard }}" style="background:transparent;border:none;color:#2f5d8c;cursor:pointer;font-size:13px">calendar ›</button>
+                      </div>
+                      <sc-for list="{{ homeEvents }}" as="e" hint-placeholder-count="3">
+                        <div style="display:flex;align-items:center;gap:10px;border-top:1.5px dashed #d6d1c3;padding:9px 2px">
+                          <span style="width:48px;flex:none;text-align:center;font-family:'Patrick Hand SC',cursive;font-size:13px;border:1.5px solid #b9b4a6;border-radius:8px;padding:3px 2px">{{ e.d }}</span>
+                          <span style="font-size:15px">{{ e.t }}</span>
+                        </div>
+                      </sc-for>
+                    </div>
+
+                    <div style="border:2px solid #3a372f;border-radius:16px 8px 18px 10px/10px 18px 8px 16px;background:#fbfaf5;padding:16px">
+                      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+                        <span style="font-family:'Patrick Hand SC',cursive;font-size:18px">FROM THE GAZETTE</span>
+                        <button onClick="{{ go_gazette }}" style="background:transparent;border:none;color:#2f5d8c;cursor:pointer;font-size:13px">archive ›</button>
+                      </div>
+                      <sc-for list="{{ homeGazette }}" as="g" hint-placeholder-count="3">
+                        <div style="display:flex;align-items:center;gap:10px;border-top:1.5px dashed #d6d1c3;padding:9px 2px">
+                          <span style="border:1.5px solid #b9b4a6;border-radius:20px;padding:1px 9px;font-size:12px;color:#534f45;flex:none">{{ g.tag }}</span>
+                          <span style="font-size:15px;min-width:0">{{ g.t }}</span>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </div>
+                </sc-if>
+
+                <!-- ============ BILLS & PROPOSALS ============ -->
+                <sc-if value="{{ is_bills }}">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px">
+                    <div>
+                      <div style="font-family:'Patrick Hand SC',cursive;font-size:30px;line-height:1">BILLS &amp; PROPOSALS</div>
+                      <div style="color:#6f6a5d;font-size:14px">submit › debate › vote › decided</div>
+                    </div>
+                    <button onClick="{{ go_bill }}" style="background:#2f5d8c;color:#f7f5ef;border:2px solid #284f78;border-radius:11px 7px 13px 7px/7px 13px 7px 11px;padding:9px 16px;cursor:pointer;font-size:15px">+ Propose a Bill</button>
+                  </div>
+                  <sc-if value="{{ showNotes }}"><div style="font-family:'Caveat',cursive;color:#2f5d8c;font-size:18px;margin:8px 2px 12px">↳ the pipeline: a bill moves left to right; tap any card to open it</div></sc-if>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+                    <span style="border:2px solid #2f5d8c;background:rgba(47,93,140,.10);border-radius:20px;padding:3px 13px;font-size:13px">All</span>
+                    <span style="border:1.5px solid #b9b4a6;border-radius:20px;padding:3px 13px;font-size:13px;color:#534f45">Submitted</span>
+                    <span style="border:1.5px solid #b9b4a6;border-radius:20px;padding:3px 13px;font-size:13px;color:#534f45">In Debate</span>
+                    <span style="border:1.5px solid #b9b4a6;border-radius:20px;padding:3px 13px;font-size:13px;color:#534f45">Voting</span>
+                    <span style="border:1.5px solid #b9b4a6;border-radius:20px;padding:3px 13px;font-size:13px;color:#534f45">Passed</span>
+                    <span style="border:1.5px solid #b9b4a6;border-radius:20px;padding:3px 13px;font-size:13px;color:#534f45">Failed</span>
+                  </div>
+                  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start">
+                    <sc-for list="{{ billColumns }}" as="col" hint-placeholder-count="5">
+                      <div style="flex:1;min-width:200px;background:#efe9dc;border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;padding:11px">
+                        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:9px">
+                          <span style="font-family:'Patrick Hand SC',cursive;font-size:15px;letter-spacing:.5px">{{ col.name }}</span>
+                        </div>
+                        <div style="display:flex;flex-direction:column;gap:9px">
+                          <sc-for list="{{ col.cards }}" as="c" hint-placeholder-count="2">
+                            <button onClick="{{ go_bill }}" style="text-align:left;background:#fbfaf5;border:2px solid #3a372f;border-radius:11px 7px 12px 7px/7px 12px 7px 11px;padding:10px;cursor:pointer">
+                              <div style="display:flex;align-items:center;gap:7px;margin-bottom:5px">
+                                <span style="font-family:'Patrick Hand SC',cursive;font-size:12px;border:1.5px solid #b9b4a6;border-radius:7px;padding:0 7px">BILL {{ c.n }}</span>
+                              </div>
+                              <div style="font-size:14px;line-height:1.2;margin-bottom:8px">{{ c.t }}</div>
+                              <div style="display:flex;align-items:center;gap:6px">
+                                <span style="width:22px;height:22px;border:2px solid #3a372f;border-radius:7px 4px 8px 4px/4px 8px 4px 7px;background:#d8d3c6;flex:none"></span>
+                                <span style="font-size:12px;color:#8a8473">{{ c.by }}</span>
+                              </div>
+                            </button>
+                          </sc-for>
+                        </div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-if>
+
+                <!-- ============ BILL DETAIL ============ -->
+                <sc-if value="{{ is_bill }}">
+                  <button onClick="{{ go_bills }}" style="background:transparent;border:none;color:#2f5d8c;cursor:pointer;font-size:14px;padding:0 0 10px">‹ Back to Bills</button>
+                  <div style="border:2px solid #3a372f;border-radius:16px 8px 18px 10px/10px 18px 8px 16px;background:#f1ece0;padding:18px;margin-bottom:16px">
+                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+                      <span style="font-family:'Patrick Hand SC',cursive;font-size:13px;border:1.5px solid #b9b4a6;border-radius:7px;padding:1px 9px">BILL XIII</span>
+                      <span style="border:2px solid #2f5d8c;background:rgba(47,93,140,.12);color:#2f5d8c;border-radius:20px;padding:1px 11px;font-size:13px">● Voting open</span>
+                    </div>
+                    <div style="font-family:'Patrick Hand SC',cursive;font-size:28px;line-height:1.05">ON HARBOUR TARIFFS</div>
+                    <div style="display:flex;align-items:center;gap:8px;margin-top:8px;color:#6f6a5d;font-size:13px"><span style="width:24px;height:24px;border:2px solid #3a372f;border-radius:7px 4px 8px 4px/4px 8px 4px 7px;background:#d8d3c6"></span> Sponsored by Perikles · submitted Hekatombaion 1</div>
+                  </div>
+                  <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start">
+                    <div style="flex:2;min-width:300px;display:flex;flex-direction:column;gap:14px">
+                      <div style="border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#fbfaf5;padding:16px">
+                        <div style="font-family:'Patrick Hand SC',cursive;font-size:16px;margin-bottom:10px">FULL TEXT</div>
+                        <div style="display:flex;flex-direction:column;gap:7px">
+                          <div style="height:9px;background:#dcd8cd;border-radius:6px;width:100%"></div>
+                          <div style="height:9px;background:#dcd8cd;border-radius:6px;width:96%"></div>
+                          <div style="height:9px;background:#dcd8cd;border-radius:6px;width:88%"></div>
+                          <div style="height:9px;background:#dcd8cd;border-radius:6px;width:93%"></div>
+                          <div style="height:9px;background:#dcd8cd;border-radius:6px;width:70%"></div>
+                        </div>
+                      </div>
+                      <div style="border:2px solid #2f5d8c;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#eef3f8;padding:16px">
+                        <div style="font-family:'Patrick Hand SC',cursive;font-size:16px;margin-bottom:12px">CAST YOUR VOTE</div>
+                        <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:14px">
+                          <div style="display:flex;align-items:center;gap:9px"><span style="width:58px;font-size:13px">Yea</span><div style="flex:1;height:16px;background:#e3ded2;border:1.5px solid #c9c3b3;border-radius:6px;overflow:hidden"><div style="width:56%;height:100%;background:#2f5d8c"></div></div><span style="width:28px;text-align:right;font-size:13px">{{ billTally.yea }}</span></div>
+                          <div style="display:flex;align-items:center;gap:9px"><span style="width:58px;font-size:13px">Nay</span><div style="flex:1;height:16px;background:#e3ded2;border:1.5px solid #c9c3b3;border-radius:6px;overflow:hidden"><div style="width:36%;height:100%;background:#8a8473"></div></div><span style="width:28px;text-align:right;font-size:13px">{{ billTally.nay }}</span></div>
+                          <div style="display:flex;align-items:center;gap:9px"><span style="width:58px;font-size:13px">Abstain</span><div style="flex:1;height:16px;background:#e3ded2;border:1.5px solid #c9c3b3;border-radius:6px;overflow:hidden"><div style="width:8%;height:100%;background:#c9c3b3"></div></div><span style="width:28px;text-align:right;font-size:13px">{{ billTally.abstain }}</span></div>
+                        </div>
+                        <div style="display:flex;gap:9px;flex-wrap:wrap">
+                          <button style="background:#2f5d8c;color:#f7f5ef;border:2px solid #284f78;border-radius:10px 7px 12px 7px/7px 12px 7px 10px;padding:8px 18px;cursor:pointer;font-size:15px">Vote Yea</button>
+                          <button style="background:#fbfaf5;border:2px solid #3a372f;border-radius:10px 7px 12px 7px/7px 12px 7px 10px;padding:8px 18px;cursor:pointer;font-size:15px">Nay</button>
+                          <button style="background:#fbfaf5;border:2px solid #3a372f;border-radius:10px 7px 12px 7px/7px 12px 7px 10px;padding:8px 18px;cursor:pointer;font-size:15px">Abstain</button>
+                        </div>
+                        <sc-if value="{{ showNotes }}"><div style="font-family:'Caveat',cursive;color:#2f5d8c;font-size:17px;margin-top:10px">↳ your vote is recorded publicly in Voting Records</div></sc-if>
+                      </div>
+                      <div style="border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#fbfaf5;padding:16px">
+                        <div style="font-family:'Patrick Hand SC',cursive;font-size:16px;margin-bottom:12px">DEBATE</div>
+                        <sc-for list="{{ billDebate }}" as="d" hint-placeholder-count="3">
+                          <div style="display:flex;gap:10px;border-top:1.5px dashed #d6d1c3;padding:11px 0">
+                            <span style="width:32px;height:32px;border:2px solid #3a372f;border-radius:9px 6px 10px 6px/6px 10px 6px 9px;background:#d8d3c6;flex:none"></span>
+                            <div style="flex:1;min-width:0">
+                              <div style="display:flex;align-items:center;gap:7px"><b style="font-size:14px">{{ d.by }}</b><span style="border:1.5px solid #b9b4a6;border-radius:20px;padding:0 8px;font-size:11px;color:#534f45">{{ d.role }}</span></div>
+                              <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px"><div style="height:8px;background:#dcd8cd;border-radius:6px;width:92%"></div><div style="height:8px;background:#dcd8cd;border-radius:6px;width:64%"></div></div>
+                            </div>
+                          </div>
+                        </sc-for>
+                        <div style="display:flex;gap:8px;margin-top:12px"><div style="flex:1;border:1.5px solid #b9b4a6;border-radius:10px;padding:9px 12px;color:#8a8473;font-size:14px">Add to the debate…</div><button style="background:#2f5d8c;color:#f7f5ef;border:2px solid #284f78;border-radius:10px;padding:0 16px;cursor:pointer">Post</button></div>
+                      </div>
+                    </div>
+                    <div style="flex:1;min-width:210px;display:flex;flex-direction:column;gap:14px">
+                      <div style="border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#fbfaf5;padding:16px">
+                        <div style="font-family:'Patrick Hand SC',cursive;font-size:16px;margin-bottom:12px">STATUS</div>
+                        <sc-for list="{{ billTimeline }}" as="t" hint-placeholder-count="4">
+                          <div style="display:flex;align-items:center;gap:10px;padding:6px 0">
+                            <sc-if value="{{ t.done }}"><span style="width:16px;height:16px;border-radius:50%;background:#2f5d8c;border:2px solid #284f78;flex:none"></span></sc-if>
+                            <sc-if value="{{ t.pending }}"><span style="width:16px;height:16px;border-radius:50%;background:#e3ded2;border:2px solid #c9c3b3;flex:none"></span></sc-if>
+                            <span style="flex:1;font-size:14px">{{ t.s }}</span>
+                            <span style="font-size:12px;color:#8a8473">{{ t.d }}</span>
+                          </div>
+                        </sc-for>
+                      </div>
+                      <div style="border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#fbfaf5;padding:16px">
+                        <div style="font-family:'Patrick Hand SC',cursive;font-size:16px;margin-bottom:10px">SPONSORS</div>
+                        <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px"><span style="width:30px;height:30px;border:2px solid #3a372f;border-radius:8px 5px 9px 5px/5px 9px 5px 8px;background:#d8d3c6"></span><div><div style="font-size:14px">Perikles</div><div style="font-size:11px;color:#8a8473">Lead sponsor</div></div></div>
+                        <div style="font-size:12px;color:#6f6a5d;margin-bottom:5px">Co-sponsors</div>
+                        <sc-for list="{{ cosponsors }}" as="cs" hint-placeholder-count="2"><div style="display:flex;align-items:center;gap:8px;padding:3px 0"><span style="width:22px;height:22px;border:2px solid #3a372f;border-radius:6px;background:#d8d3c6"></span><span style="font-size:13px">{{ cs }}</span></div></sc-for>
+                      </div>
+                    </div>
+                  </div>
+                </sc-if>
+
+                <!-- ============ LAW CODEX ============ -->
+                <sc-if value="{{ is_codex }}">
+                  <div style="font-family:'Patrick Hand SC',cursive;font-size:30px;line-height:1">LAW CODEX &amp; CONSTITUTION</div>
+                  <div style="color:#6f6a5d;font-size:14px;margin-bottom:14px">Every passed law, amendment &amp; decree, fully searchable.</div>
+                  <div style="display:flex;align-items:center;gap:10px;border:2px solid #3a372f;border-radius:12px 8px 13px 8px/8px 13px 8px 12px;background:#fbfaf5;padding:11px 15px;margin-bottom:8px"><span style="font-size:18px">⌕</span><span style="color:#8a8473">Search statutes, articles, decrees…</span></div>
+                  <sc-if value="{{ showNotes }}"><div style="font-family:'Caveat',cursive;color:#2f5d8c;font-size:18px;margin:4px 2px 14px">↳ this alone replaces digging through old Discord messages</div></sc-if>
+                  <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start">
+                    <div style="flex:1;min-width:190px;border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#fbfaf5;padding:14px">
+                      <div style="font-family:'Patrick Hand SC',cursive;font-size:14px;margin-bottom:8px">CATEGORIES</div>
+                      <sc-for list="{{ codexCats }}" as="c" hint-placeholder-count="4"><div style="display:flex;justify-content:space-between;border-top:1.5px dashed #d6d1c3;padding:8px 2px;font-size:14px"><span>{{ c.n }}</span><span style="color:#8a8473">{{ c.c }}</span></div></sc-for>
+                    </div>
+                    <div style="flex:2.4;min-width:280px;display:flex;flex-direction:column;gap:10px">
+                      <sc-for list="{{ codexResults }}" as="r" hint-placeholder-count="4">
+                        <div style="display:flex;align-items:center;gap:12px;border:2px solid #3a372f;border-radius:12px 8px 13px 8px/8px 13px 8px 12px;background:#fbfaf5;padding:13px 14px">
+                          <span style="font-family:'Patrick Hand SC',cursive;font-size:13px;border:1.5px solid #b9b4a6;border-radius:8px;padding:2px 9px;flex:none">{{ r.n }}</span>
+                          <div style="flex:1;min-width:0"><div style="font-size:15px">{{ r.t }}</div><div style="font-size:12px;color:#8a8473">{{ r.tag }} · enacted {{ r.d }}</div></div>
+                          <span style="color:#2f5d8c;font-size:13px;white-space:nowrap">Read ›</span>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </div>
+                </sc-if>
+
+                <!-- ============ VOTING RECORDS ============ -->
+                <sc-if value="{{ is_votes }}">
+                  <div style="font-family:'Patrick Hand SC',cursive;font-size:30px;line-height:1">VOTING RECORDS</div>
+                  <div style="color:#6f6a5d;font-size:14px;margin-bottom:12px">Every senator, every bill, fully public.</div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+                    <span style="border:2px solid #2f5d8c;background:rgba(47,93,140,.10);border-radius:20px;padding:3px 13px;font-size:13px">By Senator</span>
+                    <span style="border:1.5px solid #b9b4a6;border-radius:20px;padding:3px 13px;font-size:13px;color:#534f45">By Bill</span>
+                    <span style="flex:1"></span>
+                    <span style="font-size:13px;color:#534f45">✓ Yea &nbsp; ✗ Nay &nbsp; - Abstain</span>
+                  </div>
+                  <sc-if value="{{ showNotes }}"><div style="font-family:'Caveat',cursive;color:#2f5d8c;font-size:18px;margin:0 2px 12px">↳ accountability Discord can't give you. Scroll for more bills →</div></sc-if>
+                  <div style="border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#fbfaf5;padding:6px;overflow-x:auto">
+                    <div style="min-width:460px">
+                      <div style="display:flex;align-items:center;gap:8px;border-bottom:2px solid #3a372f;padding:9px 10px">
+                        <span style="flex:1;min-width:130px;font-family:'Patrick Hand SC',cursive;font-size:13px">SENATOR</span>
+                        <sc-for list="{{ voteBills }}" as="vb" hint-placeholder-count="4"><span style="width:46px;text-align:center;font-family:'Patrick Hand SC',cursive;font-size:13px">{{ vb }}</span></sc-for>
+                      </div>
+                      <sc-for list="{{ voteRows }}" as="row" hint-placeholder-count="5">
+                        <div style="display:flex;align-items:center;gap:8px;border-top:1.5px dashed #d6d1c3;padding:8px 10px">
+                          <span style="flex:1;min-width:130px;display:flex;align-items:center;gap:8px"><span style="width:26px;height:26px;border:2px solid #3a372f;border-radius:7px 4px 8px 4px/4px 8px 4px 7px;background:#d8d3c6;flex:none"></span><span style="font-size:14px">{{ row.n }}</span></span>
+                          <sc-for list="{{ row.votes }}" as="v" hint-placeholder-count="4">
+                            <span style="width:46px;text-align:center;font-size:16px">
+                              <sc-if value="{{ v.y }}"><span style="color:#2f5d8c">✓</span></sc-if>
+                              <sc-if value="{{ v.no }}"><span style="color:#34322b">✗</span></sc-if>
+                              <sc-if value="{{ v.ab }}"><span style="color:#b3ad9d">-</span></sc-if>
+                            </span>
+                          </sc-for>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </div>
+                </sc-if>
+
+                <!-- ============ TERMS & OFFICES ============ -->
+                <sc-if value="{{ is_terms }}">
+                  <div style="font-family:'Patrick Hand SC',cursive;font-size:30px;line-height:1">TERMS &amp; OFFICES</div>
+                  <div style="color:#6f6a5d;font-size:14px;margin-bottom:14px">Who holds what seat, and when their term expires.</div>
+                  <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;border:2px solid #c39a3c;border-radius:16px 8px 18px 10px/10px 18px 8px 16px;background:#faf4e6;padding:16px;margin-bottom:16px">
+                    <div style="flex:1;min-width:200px"><div style="font-family:'Patrick Hand SC',cursive;font-size:20px">{{ cycle.name }}</div><div style="color:#6f6a5d;font-size:14px">Term ends in <b>{{ cycle.endsIn }}</b> · next election {{ cycle.election }}</div></div>
+                    <button onClick="{{ go_terms }}" style="background:#fbfaf5;border:2px solid #3a372f;border-radius:10px 7px 12px 7px/7px 12px 7px 10px;padding:8px 15px;cursor:pointer;font-size:14px">Election Hub ›</button>
+                  </div>
+                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
+                    <sc-for list="{{ offices }}" as="o" hint-placeholder-count="6">
+                      <div style="border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#fbfaf5;padding:14px">
+                        <div style="font-family:'Patrick Hand SC',cursive;font-size:15px;margin-bottom:10px">{{ o.seat }}</div>
+                        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><span style="width:34px;height:34px;border:2px solid #3a372f;border-radius:9px 6px 10px 6px/6px 10px 6px 9px;background:#d8d3c6;flex:none"></span><span style="font-size:15px">{{ o.who }}</span></div>
+                        <div style="height:8px;background:#e3ded2;border:1.5px solid #c9c3b3;border-radius:6px;overflow:hidden"><div style="width:62%;height:100%;background:#2f5d8c"></div></div>
+                        <div style="font-size:12px;color:#8a8473;margin-top:5px">Term ends in {{ o.left }}</div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-if>
+
+                <!-- ============ CITIZENSHIP PATHWAY ★ ============ -->
+                <sc-if value="{{ is_pathway }}">
+                  <div style="font-family:'Patrick Hand SC',cursive;font-size:30px;line-height:1">CITIZENSHIP PATHWAY <span style="color:#c39a3c">★</span></div>
+                  <div style="color:#6f6a5d;font-size:14px;margin-bottom:14px">Where you stand, what's left, and how to advance.</div>
+                  <sc-if value="{{ showNotes }}"><div style="font-family:'Caveat',cursive;color:#2f5d8c;font-size:18px;margin:0 2px 14px">↳ the single most-used screen, your tier system, made visible</div></sc-if>
+                  <div style="border:2px solid #c39a3c;border-radius:16px 8px 18px 10px/10px 18px 8px 16px;background:#faf4e6;padding:18px;margin-bottom:16px">
+                    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+                      <span style="width:58px;height:58px;border:2.5px solid #c39a3c;border-radius:50%;background:rgba(195,154,60,.2);display:flex;align-items:center;justify-content:center;color:#c39a3c;font-size:26px;flex:none">★</span>
+                      <div style="flex:1;min-width:180px">
+                        <div style="font-size:13px;color:#8a8473">You are currently</div>
+                        <div style="font-family:'Patrick Hand SC',cursive;font-size:24px">{{ you.tier }}</div>
+                        <div style="font-size:13px;color:#6f6a5d">Next rank: <b>Citizen</b>, {{ pathDone }} of {{ pathTotal }} requirements met</div>
+                      </div>
+                      <div style="width:160px"><div style="height:12px;background:#efe6d2;border:1.5px solid #d8c79c;border-radius:6px;overflow:hidden"><div style="width:40%;height:100%;background:#c39a3c"></div></div><div style="font-size:12px;color:#8a8473;margin-top:4px;text-align:right">40% to Citizen</div></div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:6px;margin-top:16px;flex-wrap:wrap">
+                      <sc-for list="{{ tiers }}" as="tr" hint-placeholder-count="5">
+                        <span style="font-size:13px;border:1.5px solid #c9c3b3;border-radius:14px;padding:2px 11px;background:#f7f1e4">{{ tr }}</span>
+                        <span style="color:#c9c3b3">→</span>
+                      </sc-for>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start">
+                    <div style="flex:2;min-width:290px;border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#fbfaf5;padding:16px">
+                      <div style="font-family:'Patrick Hand SC',cursive;font-size:16px;margin-bottom:8px">REQUIREMENTS FOR CITIZEN</div>
+                      <sc-for list="{{ pathReqs }}" as="r" hint-placeholder-count="5">
+                        <div style="display:flex;align-items:center;gap:11px;border-top:1.5px dashed #d6d1c3;padding:11px 2px">
+                          <sc-if value="{{ r.done }}"><span style="width:24px;height:24px;border:2px solid #2f5d8c;background:#2f5d8c;color:#f7f5ef;border-radius:7px 4px 8px 4px/4px 8px 4px 7px;display:flex;align-items:center;justify-content:center;flex:none">✓</span></sc-if>
+                          <sc-if value="{{ r.pending }}"><span style="width:24px;height:24px;border:2px solid #b9b4a6;border-radius:7px 4px 8px 4px/4px 8px 4px 7px;flex:none"></span></sc-if>
+                          <span style="flex:1;font-size:15px">{{ r.t }}</span>
+                          <span style="font-size:13px;color:#8a8473">{{ r.prog }}</span>
+                        </div>
+                      </sc-for>
+                      <button style="margin-top:14px;background:#2f5d8c;color:#f7f5ef;border:2px solid #284f78;border-radius:10px 7px 12px 7px/7px 12px 7px 10px;padding:9px 16px;cursor:pointer;font-size:15px">Request Advancement</button>
+                      <sc-if value="{{ showNotes }}"><div style="font-family:'Caveat',cursive;color:#2f5d8c;font-size:17px;margin-top:9px">↳ officials approve from a queue (shown right) →</div></sc-if>
+                    </div>
+                    <div style="flex:1;min-width:220px;border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#eef3f8;padding:16px">
+                      <div style="font-family:'Patrick Hand SC',cursive;font-size:16px;margin-bottom:4px">ADVANCEMENT QUEUE</div>
+                      <div style="font-size:12px;color:#6f6a5d;margin-bottom:6px">Officials' view</div>
+                      <sc-for list="{{ advanceQueue }}" as="q" hint-placeholder-count="3">
+                        <div style="border-top:1.5px dashed #c3cdd6;padding:10px 0">
+                          <div style="display:flex;align-items:center;gap:8px"><span style="width:26px;height:26px;border:2px solid #3a372f;border-radius:7px 4px 8px 4px/4px 8px 4px 7px;background:#d8d3c6;flex:none"></span><span style="flex:1;font-size:14px">{{ q.n }}</span><span style="font-size:12px;color:#8a8473">{{ q.met }}</span></div>
+                          <div style="font-size:12px;color:#6f6a5d;margin:4px 0 7px">{{ q.from }} → {{ q.to }}</div>
+                          <div style="display:flex;gap:7px"><button style="flex:1;background:#2f5d8c;color:#f7f5ef;border:2px solid #284f78;border-radius:9px;padding:5px;cursor:pointer;font-size:13px">Approve</button><button style="flex:1;background:#fbfaf5;border:2px solid #3a372f;border-radius:9px;padding:5px;cursor:pointer;font-size:13px">Deny</button></div>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </div>
+                </sc-if>
+
+                <!-- ============ APPLICATIONS ============ -->
+                <sc-if value="{{ is_apps }}">
+                  <div style="font-family:'Patrick Hand SC',cursive;font-size:30px;line-height:1">APPLICATIONS</div>
+                  <div style="color:#6f6a5d;font-size:14px;margin-bottom:12px">Citizenship, youth program &amp; office posts, with a review queue for officials.</div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+                    <span style="border:2px solid #2f5d8c;background:rgba(47,93,140,.10);border-radius:20px;padding:3px 13px;font-size:13px">Apply</span>
+                    <span style="border:1.5px solid #b9b4a6;border-radius:20px;padding:3px 13px;font-size:13px;color:#534f45">My Applications</span>
+                    <span style="border:1.5px solid #b9b4a6;border-radius:20px;padding:3px 13px;font-size:13px;color:#534f45">Review Queue</span>
+                  </div>
+                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:16px">
+                    <sc-for list="{{ formTypes }}" as="f" hint-placeholder-count="3">
+                      <div style="border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#fbfaf5;padding:15px;display:flex;flex-direction:column;gap:8px">
+                        <span style="width:32px;height:32px;border:2px solid #34322b;border-radius:8px 5px 9px 5px/5px 9px 5px 8px;background:#efe9db"></span>
+                        <div style="font-family:'Patrick Hand SC',cursive;font-size:16px">{{ f.t }}</div>
+                        <div style="font-size:13px;color:#6f6a5d;flex:1">{{ f.d }}</div>
+                        <div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:12px;color:#8a8473">{{ f.est }}</span><button style="background:#2f5d8c;color:#f7f5ef;border:2px solid #284f78;border-radius:9px 6px 11px 6px/6px 11px 6px 9px;padding:6px 14px;cursor:pointer;font-size:14px">Start ›</button></div>
+                      </div>
+                    </sc-for>
+                  </div>
+                  <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start">
+                    <div style="flex:1.4;min-width:260px;border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#fbfaf5;padding:16px">
+                      <div style="font-family:'Patrick Hand SC',cursive;font-size:16px;margin-bottom:12px">CITIZENSHIP FORM (PREVIEW)</div>
+                      <div style="display:flex;flex-direction:column;gap:12px">
+                        <div><div style="font-size:13px;color:#6f6a5d;margin-bottom:4px">Roblox username</div><div style="border:1.5px solid #b9b4a6;border-radius:9px;background:#f7f5ef;height:34px"></div></div>
+                        <div><div style="font-size:13px;color:#6f6a5d;margin-bottom:4px">Why do you seek citizenship?</div><div style="border:1.5px solid #b9b4a6;border-radius:9px;background:#f7f5ef;height:70px"></div></div>
+                        <div style="display:flex;gap:12px;flex-wrap:wrap"><div style="flex:1;min-width:120px"><div style="font-size:13px;color:#6f6a5d;margin-bottom:4px">Sponsoring citizen</div><div style="border:1.5px solid #b9b4a6;border-radius:9px;background:#f7f5ef;height:34px"></div></div><div style="flex:1;min-width:120px"><div style="font-size:13px;color:#6f6a5d;margin-bottom:4px">Tenure (days)</div><div style="border:1.5px solid #b9b4a6;border-radius:9px;background:#f7f5ef;height:34px"></div></div></div>
+                        <button style="align-self:flex-start;background:#2f5d8c;color:#f7f5ef;border:2px solid #284f78;border-radius:10px 7px 12px 7px/7px 12px 7px 10px;padding:9px 18px;cursor:pointer;font-size:15px">Submit Application</button>
+                      </div>
+                    </div>
+                    <div style="flex:1;min-width:230px;display:flex;flex-direction:column;gap:14px">
+                      <div style="border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#fbfaf5;padding:16px">
+                        <div style="font-family:'Patrick Hand SC',cursive;font-size:15px;margin-bottom:6px">MY APPLICATIONS</div>
+                        <sc-for list="{{ myApps }}" as="a" hint-placeholder-count="2"><div style="display:flex;align-items:center;justify-content:space-between;border-top:1.5px dashed #d6d1c3;padding:9px 0"><div><div style="font-size:14px">{{ a.t }}</div><div style="font-size:12px;color:#8a8473">{{ a.d }}</div></div><span style="border:1.5px solid #b9b4a6;border-radius:20px;padding:1px 9px;font-size:12px;color:#534f45">{{ a.st }}</span></div></sc-for>
+                      </div>
+                      <div style="border:2px solid #2f5d8c;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#eef3f8;padding:16px">
+                        <div style="font-family:'Patrick Hand SC',cursive;font-size:15px;margin-bottom:2px">REVIEW QUEUE</div>
+                        <div style="font-size:12px;color:#6f6a5d;margin-bottom:6px">Officials' view</div>
+                        <sc-for list="{{ reviewQueue }}" as="q" hint-placeholder-count="3"><div style="display:flex;align-items:center;gap:8px;border-top:1.5px dashed #c3cdd6;padding:9px 0"><span style="width:24px;height:24px;border:2px solid #3a372f;border-radius:7px;background:#d8d3c6;flex:none"></span><div style="flex:1;min-width:0"><div style="font-size:13px">{{ q.n }}</div><div style="font-size:11px;color:#8a8473">{{ q.t }} · {{ q.d }}</div></div><button style="background:#2f5d8c;color:#f7f5ef;border:2px solid #284f78;border-radius:8px;padding:4px 9px;cursor:pointer;font-size:12px">View</button></div></sc-for>
+                      </div>
+                    </div>
+                  </div>
+                </sc-if>
+
+                <!-- ============ CENSUS / DIRECTORY ============ -->
+                <sc-if value="{{ is_census }}">
+                  <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
+                    <div style="font-family:'Patrick Hand SC',cursive;font-size:30px;line-height:1">CENSUS &amp; DIRECTORY</div>
+                    <span style="font-size:14px;color:#6f6a5d">{{ censusCount }} citizens on the roll</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0">
+                    <div style="flex:1;min-width:180px;display:flex;align-items:center;gap:8px;border:2px solid #3a372f;border-radius:11px 8px 12px 8px/8px 12px 8px 11px;background:#fbfaf5;padding:9px 13px"><span>⌕</span><span style="color:#8a8473;font-size:14px">Search the roll…</span></div>
+                    <span style="border:2px solid #2f5d8c;background:rgba(47,93,140,.10);border-radius:20px;padding:4px 12px;font-size:13px">All tiers</span>
+                    <span style="border:1.5px solid #b9b4a6;border-radius:20px;padding:4px 12px;font-size:13px;color:#534f45">Citizen+</span>
+                    <span style="border:1.5px solid #b9b4a6;border-radius:20px;padding:4px 12px;font-size:13px;color:#534f45">Office-holders</span>
+                  </div>
+                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px">
+                    <sc-for list="{{ members }}" as="m" hint-placeholder-count="8">
+                      <button onClick="{{ go_profile }}" style="text-align:left;border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#fbfaf5;padding:14px;cursor:pointer">
+                        <div style="display:flex;align-items:center;gap:11px;margin-bottom:9px"><span style="width:42px;height:42px;border:2px solid #3a372f;border-radius:10px 6px 11px 6px/6px 11px 6px 10px;background:#d8d3c6;flex:none"></span><div style="min-width:0"><div style="font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ m.n }}</div><span style="border:1.5px solid #b9b4a6;border-radius:20px;padding:0 8px;font-size:11px;color:#534f45">{{ m.tier }}</span></div></div>
+                        <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#8a8473"><span>Joined {{ m.joined }}</span><span style="color:#c39a3c">★ {{ m.medals }}</span></div>
+                      </button>
+                    </sc-for>
+                  </div>
+                </sc-if>
+
+                <!-- ============ PROFILE ============ -->
+                <sc-if value="{{ is_profile }}">
+                  <button onClick="{{ go_census }}" style="background:transparent;border:none;color:#2f5d8c;cursor:pointer;font-size:14px;padding:0 0 10px">‹ Back to Census</button>
+                  <div style="border:2px solid #3a372f;border-radius:16px 8px 18px 10px/10px 18px 8px 16px;background:#f1ece0;padding:18px;margin-bottom:14px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+                    <span style="width:72px;height:72px;border:2.5px solid #3a372f;border-radius:14px 9px 16px 9px/9px 16px 9px 14px;background:#d8d3c6;flex:none"></span>
+                    <div style="flex:1;min-width:180px">
+                      <div style="font-family:'Patrick Hand SC',cursive;font-size:26px;line-height:1">DEMOS OF KERAMEIKOS</div>
+                      <div style="display:flex;align-items:center;gap:7px;margin-top:7px;flex-wrap:wrap">
+                        <span style="border:1.5px solid #c39a3c;background:rgba(195,154,60,.16);color:#7a5e1f;border-radius:20px;padding:1px 10px;font-size:12px">Youth ★</span>
+                        <sc-for list="{{ profileOffices }}" as="o" hint-placeholder-count="2"><span style="border:1.5px solid #b9b4a6;border-radius:20px;padding:1px 10px;font-size:12px;color:#534f45">{{ o }}</span></sc-for>
+                      </div>
+                      <div style="font-size:13px;color:#8a8473;margin-top:6px">Citizen since Cycle III</div>
+                    </div>
+                  </div>
+                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:14px">
+                    <sc-for list="{{ profileStats }}" as="st" hint-placeholder-count="4"><div style="border:2px solid #3a372f;border-radius:13px 8px 14px 8px/8px 14px 8px 13px;background:#fbfaf5;padding:12px;text-align:center"><div style="font-family:'Patrick Hand SC',cursive;font-size:24px">{{ st.n }}</div><div style="font-size:12px;color:#6f6a5d">{{ st.l }}</div></div></sc-for>
+                  </div>
+                  <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start">
+                    <div style="flex:1;min-width:240px;border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#fbfaf5;padding:16px">
+                      <div style="font-family:'Patrick Hand SC',cursive;font-size:16px;margin-bottom:8px">TERM HISTORY</div>
+                      <sc-for list="{{ termHistory }}" as="t" hint-placeholder-count="2"><div style="display:flex;align-items:center;gap:10px;border-top:1.5px dashed #d6d1c3;padding:9px 0"><span style="width:12px;height:12px;border-radius:50%;border:2px solid #2f5d8c;flex:none"></span><span style="flex:1;font-size:14px">{{ t.role }}</span><span style="font-size:12px;color:#8a8473">{{ t.when }}</span></div></sc-for>
+                      <div style="font-family:'Patrick Hand SC',cursive;font-size:16px;margin:14px 0 8px">VOTING RECORD</div>
+                      <sc-for list="{{ profileVotes }}" as="v" hint-placeholder-count="3"><div style="display:flex;align-items:center;justify-content:space-between;border-top:1.5px dashed #d6d1c3;padding:8px 0"><span style="font-size:14px">{{ v.t }}</span><span style="font-size:13px;color:#2f5d8c">{{ v.v }}</span></div></sc-for>
+                      <button onClick="{{ go_votes }}" style="background:transparent;border:none;color:#2f5d8c;cursor:pointer;font-size:13px;padding:8px 0 0">Full voting record ›</button>
+                    </div>
+                    <div style="flex:1;min-width:240px;border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#fbfaf5;padding:16px">
+                      <div style="font-family:'Patrick Hand SC',cursive;font-size:16px;margin-bottom:10px">MEDALS &amp; RIBBONS</div>
+                      <div style="display:flex;gap:14px;flex-wrap:wrap">
+                        <div style="text-align:center;width:74px"><span style="display:flex;width:48px;height:48px;margin:0 auto;border:2.5px solid #c39a3c;border-radius:50%;background:rgba(195,154,60,.18);align-items:center;justify-content:center;color:#c39a3c;font-size:20px">★</span><div style="font-size:11px;margin-top:5px">First Vote</div></div>
+                        <div style="text-align:center;width:74px;opacity:.5"><span style="display:flex;width:48px;height:48px;margin:0 auto;border:2px dashed #b3ad9d;border-radius:50%;align-items:center;justify-content:center;color:#b3ad9d;font-size:18px">+</span><div style="font-size:11px;margin-top:5px">5 more to earn</div></div>
+                      </div>
+                      <button onClick="{{ go_medals }}" style="background:transparent;border:none;color:#2f5d8c;cursor:pointer;font-size:13px;padding:12px 0 0">View all medals ›</button>
+                    </div>
+                  </div>
+                </sc-if>
+
+                <!-- ============ COURT & DOCKETS ============ -->
+                <sc-if value="{{ is_court }}">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px">
+                    <div><div style="font-family:'Patrick Hand SC',cursive;font-size:30px;line-height:1">COURT &amp; DOCKETS</div><div style="color:#6f6a5d;font-size:14px">Case filings, active dockets &amp; a permanent rulings archive.</div></div>
+                    <button onClick="{{ go_case }}" style="background:#2f5d8c;color:#f7f5ef;border:2px solid #284f78;border-radius:11px 7px 13px 7px/7px 13px 7px 11px;padding:9px 16px;cursor:pointer;font-size:15px">+ File a Case</button>
+                  </div>
+                  <sc-if value="{{ showNotes }}"><div style="font-family:'Caveat',cursive;color:#2f5d8c;font-size:18px;margin:8px 2px 14px">↳ mock trials finally get a permanent home, not a lost Discord thread</div></sc-if>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><span style="border:2px solid #2f5d8c;background:rgba(47,93,140,.10);border-radius:20px;padding:3px 13px;font-size:13px">Active Dockets</span><span style="border:1.5px solid #b9b4a6;border-radius:20px;padding:3px 13px;font-size:13px;color:#534f45">Rulings Archive</span></div>
+                  <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px">
+                    <sc-for list="{{ dockets }}" as="c" hint-placeholder-count="3">
+                      <button onClick="{{ go_case }}" style="text-align:left;display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:2px solid #3a372f;border-radius:12px 8px 13px 8px/8px 13px 8px 12px;background:#fbfaf5;padding:13px 14px;cursor:pointer">
+                        <span style="font-family:'Patrick Hand SC',cursive;font-size:13px;border:1.5px solid #b9b4a6;border-radius:8px;padding:2px 9px;flex:none">{{ c.n }}</span>
+                        <span style="flex:1;min-width:140px;font-size:15px">{{ c.t }}</span>
+                        <span style="border:1.5px solid #b9b4a6;border-radius:20px;padding:1px 9px;font-size:12px;color:#534f45">{{ c.type }}</span>
+                        <span style="border:1.5px solid #b9b4a6;border-radius:20px;padding:1px 9px;font-size:12px;color:#534f45">{{ c.st }}</span>
+                        <span style="font-size:12px;color:#8a8473">Magistrate: {{ c.mag }}</span>
+                      </button>
+                    </sc-for>
+                  </div>
+                  <div style="border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#fbfaf5;padding:16px">
+                    <div style="font-family:'Patrick Hand SC',cursive;font-size:16px;margin-bottom:8px">RULINGS ARCHIVE</div>
+                    <sc-for list="{{ rulings }}" as="r" hint-placeholder-count="3"><div style="display:flex;align-items:center;gap:12px;border-top:1.5px dashed #d6d1c3;padding:9px 2px"><span style="font-family:'Patrick Hand SC',cursive;font-size:12px;border:1.5px solid #b9b4a6;border-radius:7px;padding:1px 8px;flex:none">{{ r.n }}</span><span style="flex:1;font-size:14px">{{ r.t }}</span><span style="font-size:12px;color:#8a8473">{{ r.d }}</span></div></sc-for>
+                  </div>
+                </sc-if>
+
+                <!-- ============ CASE FILE ============ -->
+                <sc-if value="{{ is_case }}">
+                  <button onClick="{{ go_court }}" style="background:transparent;border:none;color:#2f5d8c;cursor:pointer;font-size:14px;padding:0 0 10px">‹ Back to Dockets</button>
+                  <div style="border:2px solid #3a372f;border-radius:16px 8px 18px 10px/10px 18px 8px 16px;background:#f1ece0;padding:18px;margin-bottom:16px">
+                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px"><span style="font-family:'Patrick Hand SC',cursive;font-size:13px;border:1.5px solid #b9b4a6;border-radius:7px;padding:1px 9px">CASE C-31</span><span style="border:1.5px solid #b9b4a6;border-radius:20px;padding:1px 11px;font-size:13px;color:#534f45">Civil · Hearing scheduled</span></div>
+                    <div style="font-family:'Patrick Hand SC',cursive;font-size:26px;line-height:1.05">DEMOS v. HARBOUR GUILD</div>
+                    <div style="color:#6f6a5d;font-size:13px;margin-top:7px">Court of the Magistrate · presiding: Solon · filed Hekatombaion 1</div>
+                  </div>
+                  <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start">
+                    <div style="flex:2;min-width:280px;display:flex;flex-direction:column;gap:12px">
+                      <sc-for list="{{ caseSections }}" as="sec" hint-placeholder-count="4">
+                        <div style="border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#fbfaf5;padding:15px">
+                          <div style="font-family:'Patrick Hand SC',cursive;font-size:15px;margin-bottom:9px">{{ sec }}</div>
+                          <div style="display:flex;flex-direction:column;gap:7px"><div style="height:8px;background:#dcd8cd;border-radius:6px;width:96%"></div><div style="height:8px;background:#dcd8cd;border-radius:6px;width:80%"></div><div style="height:8px;background:#dcd8cd;border-radius:6px;width:88%"></div></div>
+                        </div>
+                      </sc-for>
+                    </div>
+                    <div style="flex:1;min-width:210px;display:flex;flex-direction:column;gap:14px">
+                      <div style="border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#fbfaf5;padding:16px">
+                        <div style="font-family:'Patrick Hand SC',cursive;font-size:15px;margin-bottom:10px">CASE TIMELINE</div>
+                        <sc-for list="{{ caseTimeline }}" as="t" hint-placeholder-count="4"><div style="display:flex;align-items:center;gap:10px;padding:6px 0"><sc-if value="{{ t.done }}"><span style="width:14px;height:14px;border-radius:50%;background:#2f5d8c;border:2px solid #284f78;flex:none"></span></sc-if><sc-if value="{{ t.pending }}"><span style="width:14px;height:14px;border-radius:50%;background:#e3ded2;border:2px solid #c9c3b3;flex:none"></span></sc-if><span style="flex:1;font-size:14px">{{ t.s }}</span><span style="font-size:12px;color:#8a8473">{{ t.d }}</span></div></sc-for>
+                      </div>
+                      <div style="border:2px dashed #b9b4a6;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#f3efe6;padding:16px;text-align:center"><div style="font-family:'Patrick Hand SC',cursive;font-size:15px;color:#8a8473">RULING</div><div style="font-size:13px;color:#8a8473;margin-top:4px">Pending, published here once decided</div></div>
+                    </div>
+                  </div>
+                </sc-if>
+
+                <!-- ============ OFFICIAL GAZETTE ============ -->
+                <sc-if value="{{ is_gazette }}">
+                  <div style="font-family:'Patrick Hand SC',cursive;font-size:30px;line-height:1">OFFICIAL GAZETTE</div>
+                  <div style="color:#6f6a5d;font-size:14px;margin-bottom:14px">Executive orders, meeting minutes, announcements &amp; proclamations.</div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+                    <sc-for list="{{ gazetteTypes }}" as="g" hint-placeholder-count="5"><span style="border:1.5px solid #b9b4a6;border-radius:20px;padding:3px 13px;font-size:13px;color:#534f45">{{ g }}</span></sc-for>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:12px">
+                    <sc-for list="{{ gazetteFeed }}" as="g" hint-placeholder-count="4">
+                      <div style="border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#fbfaf5;padding:15px">
+                        <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:7px"><span style="border:1.5px solid #c39a3c;background:rgba(195,154,60,.16);color:#7a5e1f;border-radius:20px;padding:1px 10px;font-size:12px">{{ g.tag }}</span><span style="flex:1;font-family:'Patrick Hand SC',cursive;font-size:17px;min-width:0">{{ g.t }}</span><span style="font-size:12px;color:#8a8473">{{ g.d }}</span></div>
+                        <div style="display:flex;flex-direction:column;gap:6px;margin:4px 0 9px"><div style="height:8px;background:#dcd8cd;border-radius:6px;width:94%"></div><div style="height:8px;background:#dcd8cd;border-radius:6px;width:70%"></div></div>
+                        <div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:12px;color:#8a8473">Issued by {{ g.by }}</span><span style="border:1.5px solid #b9b4a6;border-radius:8px;padding:2px 10px;font-size:12px;color:#534f45">▤ Document</span></div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-if>
+
+                <!-- ============ ACTIVITY & POINTS ============ -->
+                <sc-if value="{{ is_activity }}">
+                  <div style="font-family:'Patrick Hand SC',cursive;font-size:30px;line-height:1">ACTIVITY &amp; POINTS</div>
+                  <div style="color:#6f6a5d;font-size:14px;margin-bottom:14px">Earn points for taking part, and unlock your pathway.</div>
+                  <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;border:2px solid #2f5d8c;border-radius:16px 8px 18px 10px/10px 18px 8px 16px;background:#eef3f8;padding:18px;margin-bottom:14px">
+                    <div style="flex:none;text-align:center"><div style="font-family:'Patrick Hand SC',cursive;font-size:44px;line-height:1;color:#2f5d8c">{{ actPoints }}</div><div style="font-size:13px;color:#6f6a5d">participation points</div></div>
+                    <div style="flex:1;min-width:160px"><div style="font-size:14px">Ranked <b>{{ actRank }}</b> citizens</div><sc-if value="{{ showNotes }}"><div style="font-family:'Caveat',cursive;color:#2f5d8c;font-size:17px;margin-top:6px">↳ tie requirements to this, e.g. "vote in 3 sessions to qualify for citizenship"</div></sc-if></div>
+                    <button onClick="{{ go_pathway }}" style="background:#fbfaf5;border:2px solid #3a372f;border-radius:10px 7px 12px 7px/7px 12px 7px 10px;padding:8px 15px;cursor:pointer;font-size:14px">My Pathway ★</button>
+                  </div>
+                  <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start">
+                    <div style="flex:1;min-width:230px;border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#fbfaf5;padding:16px">
+                      <div style="font-family:'Patrick Hand SC',cursive;font-size:16px;margin-bottom:8px">HOW TO EARN</div>
+                      <sc-for list="{{ earnRules }}" as="e" hint-placeholder-count="5"><div style="display:flex;align-items:center;justify-content:space-between;border-top:1.5px dashed #d6d1c3;padding:9px 2px"><span style="font-size:14px">{{ e.t }}</span><span style="font-family:'Patrick Hand SC',cursive;color:#2f5d8c;font-size:15px">{{ e.p }}</span></div></sc-for>
+                    </div>
+                    <div style="flex:1.3;min-width:250px;border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#fbfaf5;padding:16px">
+                      <div style="font-family:'Patrick Hand SC',cursive;font-size:16px;margin-bottom:8px">RECENT ACTIVITY</div>
+                      <sc-for list="{{ actHistory }}" as="a" hint-placeholder-count="4"><div style="display:flex;align-items:center;gap:10px;border-top:1.5px dashed #d6d1c3;padding:9px 2px"><span style="width:10px;height:10px;border-radius:50%;background:#c39a3c;flex:none"></span><span style="flex:1;font-size:14px">{{ a.t }}</span><span style="font-family:'Patrick Hand SC',cursive;color:#2f5d8c;font-size:14px">{{ a.p }}</span><span style="font-size:12px;color:#8a8473;width:42px;text-align:right">{{ a.d }}</span></div></sc-for>
+                    </div>
+                  </div>
+                </sc-if>
+
+                <!-- ============ MEDALS & AWARDS ============ -->
+                <sc-if value="{{ is_medals }}">
+                  <div style="font-family:'Patrick Hand SC',cursive;font-size:30px;line-height:1">MEDALS &amp; AWARDS</div>
+                  <div style="color:#6f6a5d;font-size:14px;margin-bottom:14px">Service ribbons &amp; decorations of the polis.</div>
+                  <div style="border:2px solid #c39a3c;border-radius:16px 8px 18px 10px/10px 18px 8px 16px;background:#faf4e6;padding:16px;margin-bottom:16px">
+                    <div style="font-family:'Patrick Hand SC',cursive;font-size:16px;margin-bottom:12px">YOUR HONOURS</div>
+                    <div style="display:flex;gap:18px;flex-wrap:wrap">
+                      <sc-for list="{{ myRibbons }}" as="m" hint-placeholder-count="1"><div style="text-align:center;width:84px"><span style="display:flex;width:56px;height:56px;margin:0 auto;border:3px solid #c39a3c;border-radius:50%;background:rgba(195,154,60,.2);align-items:center;justify-content:center;color:#c39a3c;font-size:24px">★</span><div style="font-size:12px;margin-top:6px">{{ m.n }}</div><div style="font-size:11px;color:#8a8473">{{ m.d }}</div></div></sc-for>
+                      <div style="text-align:center;width:84px;opacity:.55"><span style="display:flex;width:56px;height:56px;margin:0 auto;border:2px dashed #b3ad9d;border-radius:50%;align-items:center;justify-content:center;color:#b3ad9d;font-size:22px">+</span><div style="font-size:12px;margin-top:6px">More to earn</div></div>
+                    </div>
+                  </div>
+                  <div style="font-family:'Patrick Hand SC',cursive;font-size:16px;margin-bottom:10px">MEDAL CATALOG</div>
+                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:18px">
+                    <sc-for list="{{ medalCatalog }}" as="m" hint-placeholder-count="6">
+                      <div style="border:2px solid #3a372f;border-radius:13px 8px 14px 8px/8px 14px 8px 13px;background:#fbfaf5;padding:14px;display:flex;align-items:center;gap:12px">
+                        <sc-if value="{{ m.got }}"><span style="width:42px;height:42px;border:2.5px solid #c39a3c;border-radius:50%;background:rgba(195,154,60,.2);display:flex;align-items:center;justify-content:center;color:#c39a3c;font-size:18px;flex:none">★</span></sc-if>
+                        <sc-if value="{{ m.locked }}"><span style="width:42px;height:42px;border:2px dashed #b3ad9d;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#b3ad9d;font-size:16px;flex:none">✦</span></sc-if>
+                        <div style="min-width:0"><div style="font-size:15px">{{ m.n }}</div><div style="font-size:12px;color:#8a8473">{{ m.crit }}</div></div>
+                      </div>
+                    </sc-for>
+                  </div>
+                  <div style="border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#fbfaf5;padding:16px">
+                    <div style="font-family:'Patrick Hand SC',cursive;font-size:16px;margin-bottom:8px">RECENTLY AWARDED</div>
+                    <sc-for list="{{ recentMedals }}" as="r" hint-placeholder-count="3"><div style="display:flex;align-items:center;gap:10px;border-top:1.5px dashed #d6d1c3;padding:9px 2px"><span style="width:26px;height:26px;border:2px solid #c39a3c;border-radius:50%;background:rgba(195,154,60,.18);color:#c39a3c;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none">★</span><span style="flex:1;font-size:14px"><b>{{ r.who }}</b> earned <b>{{ r.n }}</b></span></div></sc-for>
+                  </div>
+                </sc-if>
+
+                <!-- ============ LEADERBOARD & EVENTS ============ -->
+                <sc-if value="{{ is_leaderboard }}">
+                  <div style="font-family:'Patrick Hand SC',cursive;font-size:30px;line-height:1">LEADERBOARD &amp; EVENTS</div>
+                  <div style="color:#6f6a5d;font-size:14px;margin-bottom:14px">Most active citizens &amp; the calendar of the polis.</div>
+                  <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start">
+                    <div style="flex:1;min-width:260px;border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#fbfaf5;padding:16px">
+                      <div style="font-family:'Patrick Hand SC',cursive;font-size:16px;margin-bottom:8px">MOST ACTIVE CITIZENS</div>
+                      <sc-for list="{{ ranking }}" as="p" hint-placeholder-count="5">
+                        <div style="display:flex;align-items:center;gap:11px;border-top:1.5px dashed #d6d1c3;padding:9px 2px">
+                          <span style="width:24px;text-align:center;font-family:'Patrick Hand SC',cursive;font-size:16px;color:#c39a3c">{{ p.r }}</span>
+                          <span style="width:30px;height:30px;border:2px solid #3a372f;border-radius:8px 5px 9px 5px/5px 9px 5px 8px;background:#d8d3c6;flex:none"></span>
+                          <span style="flex:1;font-size:15px">{{ p.n }}</span>
+                          <span style="font-family:'Patrick Hand SC',cursive;font-size:15px;color:#2f5d8c">{{ p.p }}</span>
+                        </div>
+                      </sc-for>
+                      <div style="display:flex;align-items:center;gap:11px;border-top:2px solid #2f5d8c;padding:10px 2px;margin-top:4px">
+                        <span style="width:24px;text-align:center;font-family:'Patrick Hand SC',cursive;font-size:15px">{{ myRank.r }}</span>
+                        <span style="width:30px;height:30px;border:2px solid #2f5d8c;border-radius:8px 5px 9px 5px/5px 9px 5px 8px;background:#d8d3c6;flex:none"></span>
+                        <span style="flex:1;font-size:15px">{{ myRank.n }}</span>
+                        <span style="font-family:'Patrick Hand SC',cursive;font-size:15px;color:#2f5d8c">{{ myRank.p }}</span>
+                      </div>
+                    </div>
+                    <div style="flex:1;min-width:260px;border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#fbfaf5;padding:16px">
+                      <div style="font-family:'Patrick Hand SC',cursive;font-size:16px;margin-bottom:8px">EVENT CALENDAR</div>
+                      <sc-for list="{{ eventsList }}" as="e" hint-placeholder-count="4">
+                        <div style="display:flex;align-items:center;gap:11px;border-top:1.5px dashed #d6d1c3;padding:10px 2px">
+                          <span style="width:50px;flex:none;text-align:center;font-family:'Patrick Hand SC',cursive;font-size:13px;border:1.5px solid #b9b4a6;border-radius:8px;padding:4px 2px">{{ e.d }}</span>
+                          <div style="flex:1;min-width:0"><div style="font-size:14px">{{ e.t }}</div><div style="font-size:12px;color:#8a8473">{{ e.type }}</div></div>
+                          <button style="background:#fbfaf5;border:2px solid #3a372f;border-radius:8px 5px 9px 5px/5px 9px 5px 8px;padding:4px 11px;cursor:pointer;font-size:12px">RSVP</button>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </div>
+                </sc-if>
+
+                <!-- ============ YOUTH PROGRAM ============ -->
+                <sc-if value="{{ is_youth }}">
+                  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px">
+                    <div>
+                      <div style="font-family:'Patrick Hand SC',cursive;font-size:30px;line-height:1">YOUTH PROGRAM</div>
+                      <div style="color:#6f6a5d;font-size:14px">A five-stage course to citizenship: lessons, quizzes &amp; combat trials.</div>
+                    </div>
+                    <div style="display:flex;gap:4px;border:2px solid #3a372f;border-radius:12px;padding:4px;background:#f7f5ef">
+                      <button onClick="{{ setYouthCourse }}" style="display:flex;align-items:center;gap:6px;background:transparent;border:none;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:14px;color:#34322b"><sc-if value="{{ youthCourseActive }}"><span style="width:8px;height:8px;border-radius:50%;background:#2f5d8c"></span></sc-if>My Course</button>
+                      <button onClick="{{ setYouthInstructor }}" style="display:flex;align-items:center;gap:6px;background:transparent;border:none;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:14px;color:#34322b"><sc-if value="{{ isYouthInstructor }}"><span style="width:8px;height:8px;border-radius:50%;background:#2f5d8c"></span></sc-if>Instructor Overview</button>
+                    </div>
+                  </div>
+
+                  <!-- COURSE VIEW -->
+                  <sc-if value="{{ isYouthCourse }}">
+                    <sc-if value="{{ showNotes }}"><div style="font-family:'Caveat',cursive;color:#2f5d8c;font-size:18px;margin:6px 2px 12px">↳ 3 stages run lesson → quiz → test · 2 are in-game combat, ticked off by an instructor</div></sc-if>
+                    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#f1ece0;padding:13px 14px;margin-bottom:12px">
+                      <span style="width:40px;height:40px;border:2px solid #3a372f;border-radius:11px 7px 12px 7px/7px 12px 7px 11px;background:#efe9db;display:flex;align-items:center;justify-content:center;font-family:'Patrick Hand SC',cursive;font-size:14px;flex:none">B·IV</span>
+                      <div style="flex:1;min-width:170px"><div style="font-family:'Patrick Hand SC',cursive;font-size:17px">You're in {{ batchInfo.name }}</div><div style="font-size:13px;color:#6f6a5d">{{ batchInfo.count }} cadets advance together · batch is on {{ batchInfo.stage }}</div></div>
+                      <span style="display:flex;align-items:center;gap:7px;border:1.5px solid #8a93a0;background:rgba(138,147,160,.16);border-radius:20px;padding:3px 11px;font-size:13px"><span style="width:8px;height:8px;border-radius:50%;background:#8a93a0"></span>Batch Leader · {{ batchInfo.leader }}</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;border:2px solid #c39a3c;border-radius:16px 8px 18px 10px/10px 18px 8px 16px;background:#faf4e6;padding:16px;margin-bottom:16px">
+                      <div style="flex:1;min-width:170px"><div style="font-family:'Patrick Hand SC',cursive;font-size:18px">Your progress</div><div style="font-size:13px;color:#6f6a5d">Stage II of V · {{ youthDoneCount }} of 5 stages complete</div></div>
+                      <div style="flex:1;min-width:150px"><div style="height:12px;background:#efe6d2;border:1.5px solid #d8c79c;border-radius:6px;overflow:hidden"><div style="width:30%;height:100%;background:#c39a3c"></div></div></div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:10px">
+                      <sc-for list="{{ youthStages }}" as="st" hint-placeholder-count="5">
+                        <div style="display:flex;align-items:center;gap:14px;border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#fbfaf5;padding:14px">
+                          <span style="width:42px;height:42px;border:2px solid #3a372f;border-radius:11px 7px 12px 7px/7px 12px 7px 11px;background:#efe9db;display:flex;align-items:center;justify-content:center;font-family:'Patrick Hand SC',cursive;font-size:18px;flex:none">{{ st.n }}</span>
+                          <div style="flex:1;min-width:0">
+                            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                              <span style="font-family:'Patrick Hand SC',cursive;font-size:17px">{{ st.t }}</span>
+                              <sc-if value="{{ st.combat }}"><span style="border:1.5px solid #6b6b3a;background:rgba(107,107,58,.12);color:#55562b;border-radius:20px;padding:0 9px;font-size:11px">Combat</span></sc-if>
+                              <sc-if value="{{ st.academic }}"><span style="border:1.5px solid #b9b4a6;border-radius:20px;padding:0 9px;font-size:11px;color:#534f45">{{ st.kind }}</span></sc-if>
+                            </div>
+                            <div style="display:flex;align-items:center;gap:8px;margin-top:5px">
+                              <sc-if value="{{ st.combat }}"><span style="font-size:12px;color:#8a8473">{{ st.kind }}</span></sc-if>
+                              <sc-if value="{{ st.isDone }}"><span style="color:#2f5d8c;font-size:13px">✓ Complete · {{ st.mark }}</span></sc-if>
+                              <sc-if value="{{ st.isActive }}"><span style="color:#b08a2e;font-size:13px">● In progress</span></sc-if>
+                              <sc-if value="{{ st.isLocked }}"><span style="color:#8a8473;font-size:13px">○ Locked</span></sc-if>
+                            </div>
+                          </div>
+                          <button onClick="{{ st.open }}" style="background:#fbfaf5;border:2px solid #3a372f;border-radius:10px 7px 12px 7px/7px 12px 7px 10px;padding:8px 14px;cursor:pointer;font-size:14px;flex:none">Open ›</button>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+
+                  <!-- STAGE DETAIL -->
+                  <sc-if value="{{ isYouthStage }}">
+                    <button onClick="{{ setYouthCourse }}" style="background:transparent;border:none;color:#2f5d8c;cursor:pointer;font-size:14px;padding:4px 0 10px">‹ Back to course</button>
+                    <div style="border:2px solid #3a372f;border-radius:16px 8px 18px 10px/10px 18px 8px 16px;background:#f1ece0;padding:16px;margin-bottom:14px">
+                      <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:4px"><span style="font-family:'Patrick Hand SC',cursive;font-size:13px;border:1.5px solid #b9b4a6;border-radius:7px;padding:1px 9px">STAGE {{ selStage.n }}</span><span style="border:1.5px solid #b9b4a6;border-radius:20px;padding:1px 10px;font-size:12px;color:#534f45">{{ selStage.kind }}</span></div>
+                      <div style="font-family:'Patrick Hand SC',cursive;font-size:26px;line-height:1.05">{{ selStage.t }}</div>
+                    </div>
+                    <sc-if value="{{ selStage.hasInfo }}">
+                      <div style="border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#fbfaf5;padding:16px;margin-bottom:12px">
+                        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span style="width:24px;height:24px;border-radius:50%;background:#2f5d8c;color:#f7f5ef;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none">1</span><span style="font-family:'Patrick Hand SC',cursive;font-size:16px">INFORMATION · reading</span></div>
+                        <div style="display:flex;flex-direction:column;gap:7px"><div style="height:9px;background:#dcd8cd;border-radius:6px;width:100%"></div><div style="height:9px;background:#dcd8cd;border-radius:6px;width:95%"></div><div style="height:9px;background:#dcd8cd;border-radius:6px;width:88%"></div><div style="height:9px;background:#dcd8cd;border-radius:6px;width:70%"></div></div>
+                        <button style="margin-top:12px;background:#fbfaf5;border:2px solid #3a372f;border-radius:10px 7px 12px 7px/7px 12px 7px 10px;padding:7px 14px;cursor:pointer;font-size:14px">Mark as read ✓</button>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ selStage.hasQuiz }}">
+                      <div style="border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#fbfaf5;padding:16px;margin-bottom:12px">
+                        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px"><span style="width:24px;height:24px;border-radius:50%;background:#2f5d8c;color:#f7f5ef;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none">2</span><span style="font-family:'Patrick Hand SC',cursive;font-size:16px">QUIZ · self-check</span></div>
+                        <sc-for list="{{ quizQuestions }}" as="q" hint-placeholder-count="3">
+                          <div style="border-top:1.5px dashed #d6d1c3;padding:11px 0">
+                            <div style="font-size:15px;margin-bottom:7px">{{ q.q }}</div>
+                            <sc-for list="{{ q.opts }}" as="opt" hint-placeholder-count="3"><div style="display:flex;align-items:center;gap:9px;padding:4px 0"><span style="width:16px;height:16px;border:2px solid #b9b4a6;border-radius:50%;flex:none"></span><span style="font-size:14px">{{ opt }}</span></div></sc-for>
+                          </div>
+                        </sc-for>
+                        <button style="margin-top:12px;background:#2f5d8c;color:#f7f5ef;border:2px solid #284f78;border-radius:10px 7px 12px 7px/7px 12px 7px 10px;padding:8px 16px;cursor:pointer;font-size:15px">Submit Quiz</button>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ selStage.hasTest }}">
+                      <div style="border:2px solid #2f5d8c;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#eef3f8;padding:16px;margin-bottom:12px">
+                        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span style="width:24px;height:24px;border-radius:50%;background:#2f5d8c;color:#f7f5ef;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none">3</span><span style="font-family:'Patrick Hand SC',cursive;font-size:16px">TEST · graded by an instructor</span></div>
+                        <div style="font-size:14px;color:#534f45">A timed, proctored test. Your score is marked by an instructor and recorded on your profile.</div>
+                        <div style="display:flex;gap:18px;flex-wrap:wrap;margin:12px 0"><div><div style="font-size:12px;color:#8a8473">Attempts</div><div style="font-family:'Patrick Hand SC',cursive;font-size:18px">0 / 2</div></div><div><div style="font-size:12px;color:#8a8473">Pass mark</div><div style="font-family:'Patrick Hand SC',cursive;font-size:18px">70%</div></div><div><div style="font-size:12px;color:#8a8473">Status</div><div style="font-family:'Patrick Hand SC',cursive;font-size:18px">Not sat</div></div></div>
+                        <button style="background:#2f5d8c;color:#f7f5ef;border:2px solid #284f78;border-radius:10px 7px 12px 7px/7px 12px 7px 10px;padding:8px 18px;cursor:pointer;font-size:15px">Begin Test</button>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ selStage.combat }}">
+                      <div style="border:2px solid #6b6b3a;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#f4f3e7;padding:16px">
+                        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px"><span style="font-family:'Patrick Hand SC',cursive;font-size:16px">IN-GAME COMBAT TRIAL</span><span style="border:1.5px solid #6b6b3a;background:rgba(107,107,58,.12);color:#55562b;border-radius:20px;padding:1px 10px;font-size:12px">{{ selStage.checkDone }} / {{ selStage.checkTotal }} verified</span></div>
+                        <div style="font-size:14px;color:#534f45;margin-bottom:10px">Complete this stage on the Roblox combat server. An instructor verifies each item below. You cannot tick them yourself.</div>
+                        <sc-for list="{{ selChecklist }}" as="c" hint-placeholder-count="4">
+                          <div style="display:flex;align-items:center;gap:11px;border-top:1.5px dashed #d3d1bf;padding:10px 0">
+                            <sc-if value="{{ c.done }}"><span style="width:24px;height:24px;border:2px solid #6b6b3a;background:#6b6b3a;color:#f7f5ef;border-radius:7px 4px 8px 4px/4px 8px 4px 7px;display:flex;align-items:center;justify-content:center;flex:none">✓</span></sc-if>
+                            <sc-if value="{{ c.pending }}"><span style="width:24px;height:24px;border:2px solid #b9b4a6;border-radius:7px 4px 8px 4px/4px 8px 4px 7px;flex:none"></span></sc-if>
+                            <span style="flex:1;font-size:15px">{{ c.t }}</span>
+                            <sc-if value="{{ c.done }}"><span style="font-size:12px;color:#8a8473">signed {{ c.by }} · {{ c.d }}</span></sc-if>
+                          </div>
+                        </sc-for>
+                      </div>
+                    </sc-if>
+                  </sc-if>
+
+                  <!-- INSTRUCTOR OVERVIEW -->
+                  <sc-if value="{{ isYouthInstructor }}">
+                    <sc-if value="{{ showNotes }}"><div style="font-family:'Caveat',cursive;color:#2f5d8c;font-size:18px;margin:6px 2px 12px">↳ instructors assign marks, sign off combat training, run inductions &amp; track every cadet here</div></sc-if>
+                    <div style="border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#f1ece0;padding:14px;margin-bottom:14px">
+                      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+                        <div style="flex:1;min-width:190px">
+                          <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap"><span style="font-family:'Patrick Hand SC',cursive;font-size:20px">{{ batchInfo.name }}</span><span style="display:flex;align-items:center;gap:6px;border:1.5px solid #8a93a0;background:rgba(138,147,160,.16);border-radius:20px;padding:1px 10px;font-size:12px"><span style="width:7px;height:7px;border-radius:50%;background:#8a93a0"></span>Leader · {{ batchInfo.leader }}</span></div>
+                          <div style="font-size:13px;color:#6f6a5d;margin-top:4px">{{ batchInfo.count }} cadets · {{ batchInfo.onTrack }} on track · {{ batchInfo.stragglers }} straggler(s) · cohort {{ batchInfo.cohort }}</div>
+                        </div>
+                        <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:flex-start"><sc-for list="{{ batchList }}" as="b" hint-placeholder-count="3"><span style="border:1.5px solid #b9b4a6;border-radius:10px 6px 11px 6px/6px 11px 6px 10px;padding:5px 10px;font-size:12px;color:#534f45;background:#fbfaf5"><sc-if value="{{ b.active }}"><span style="color:#2f5d8c">● </span></sc-if>{{ b.n }} · {{ b.meta }}</span></sc-for></div>
+                      </div>
+                      <div style="height:10px;background:#e3ded2;border:1.5px solid #c9c3b3;border-radius:6px;overflow:hidden;margin-top:12px"><div style="width:30%;height:100%;background:#2f5d8c"></div></div>
+                      <div style="font-size:12px;color:#8a8473;margin-top:5px">The batch moves through stages together, and stragglers are held a stage behind until they catch up.</div>
+                    </div>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px">
+                      <sc-for list="{{ youthStats }}" as="st" hint-placeholder-count="4"><div style="border:2px solid #3a372f;border-radius:13px 8px 14px 8px/8px 14px 8px 13px;background:#fbfaf5;padding:12px;text-align:center"><div style="font-family:'Patrick Hand SC',cursive;font-size:24px">{{ st.n }}</div><div style="font-size:12px;color:#6f6a5d">{{ st.l }}</div></div></sc-for>
+                    </div>
+                    <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start">
+                      <div style="flex:1.5;min-width:300px;border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#fbfaf5;padding:14px;overflow-x:auto">
+                        <div style="font-family:'Patrick Hand SC',cursive;font-size:16px;margin-bottom:8px">{{ batchInfo.name }} · ROSTER</div>
+                        <div style="min-width:430px">
+                          <div style="display:flex;align-items:center;gap:8px;border-bottom:2px solid #3a372f;padding:7px 4px"><span style="flex:1;min-width:120px;font-size:12px;color:#6f6a5d">CADET</span><span style="width:38px;text-align:center;font-family:'Patrick Hand SC',cursive;font-size:12px">I</span><span style="width:38px;text-align:center;font-family:'Patrick Hand SC',cursive;font-size:12px">II</span><span style="width:38px;text-align:center;font-family:'Patrick Hand SC',cursive;font-size:12px">III</span><span style="width:38px;text-align:center;font-family:'Patrick Hand SC',cursive;font-size:12px">IV</span><span style="width:38px;text-align:center;font-family:'Patrick Hand SC',cursive;font-size:12px">V</span></div>
+                          <sc-for list="{{ cadets }}" as="c" hint-placeholder-count="5">
+                            <div style="display:flex;align-items:center;gap:8px;border-top:1.5px dashed #d6d1c3;padding:9px 4px">
+                              <span style="flex:1;min-width:120px;display:flex;align-items:center;gap:8px"><span style="width:26px;height:26px;border:2px solid #3a372f;border-radius:7px 4px 8px 4px/4px 8px 4px 7px;background:#d8d3c6;flex:none"></span><span style="min-width:0"><span style="display:flex;align-items:center;gap:6px;font-size:14px">{{ c.n }}<sc-if value="{{ c.lead }}"><span style="border:1.5px solid #8a93a0;background:rgba(138,147,160,.18);border-radius:9px;padding:0 6px;font-size:10px;color:#555c66">Leader</span></sc-if><sc-if value="{{ c.straggler }}"><span style="border:1.5px solid #b5532f;background:rgba(181,83,47,.12);border-radius:9px;padding:0 6px;font-size:10px;color:#b5532f">Straggler</span></sc-if></span><span style="font-size:11px;color:#8a8473">{{ c.at }}</span></span></span>
+                              <sc-for list="{{ c.cells }}" as="cell" hint-placeholder-count="5"><span style="width:38px;text-align:center;font-size:15px"><sc-if value="{{ cell.done }}"><span style="color:#2f5d8c">✓</span></sc-if><sc-if value="{{ cell.active }}"><span style="color:#b08a2e">●</span></sc-if><sc-if value="{{ cell.locked }}"><span style="color:#cfcabb">○</span></sc-if></span></sc-for>
+                            </div>
+                          </sc-for>
+                        </div>
+                      </div>
+                      <div style="flex:1;min-width:250px;border:2px solid #2f5d8c;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#eef3f8;padding:16px">
+                        <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px"><span style="width:34px;height:34px;border:2px solid #3a372f;border-radius:9px 6px 10px 6px/6px 10px 6px 9px;background:#d8d3c6;flex:none"></span><div><div style="font-family:'Patrick Hand SC',cursive;font-size:17px">MANAGE · Theano</div><div style="font-size:12px;color:#6f6a5d">Stage II · enrolled Cycle IV</div></div></div>
+
+                        <div style="font-family:'Patrick Hand SC',cursive;font-size:14px;margin:14px 0 6px">MARKS</div>
+                        <sc-for list="{{ manageMarks }}" as="m" hint-placeholder-count="2"><div style="display:flex;align-items:center;justify-content:space-between;border-top:1.5px dashed #c3cdd6;padding:7px 0"><span style="font-size:13px;min-width:0">{{ m.stage }}</span><span style="font-size:12px;color:#534f45;white-space:nowrap">{{ m.score }} · {{ m.state }}</span></div></sc-for>
+                        <div style="border-top:1.5px dashed #c3cdd6;padding-top:9px;margin-top:3px">
+                          <div style="font-size:12px;color:#6f6a5d;margin-bottom:6px">Assign a mark</div>
+                          <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center"><span style="flex:1;min-width:110px;border:1.5px solid #b9b4a6;border-radius:9px;background:#f7f5ef;padding:7px 10px;font-size:12px;color:#8a8473">Stage III: Test ▾</span><span style="width:62px;border:1.5px solid #b9b4a6;border-radius:9px;background:#f7f5ef;padding:7px 10px;font-size:12px;color:#8a8473">Score</span><button style="background:#2f5d8c;color:#f7f5ef;border:2px solid #284f78;border-radius:9px;padding:7px 13px;cursor:pointer;font-size:13px">Pass</button><button style="background:#fbfaf5;border:2px solid #3a372f;border-radius:9px;padding:7px 13px;cursor:pointer;font-size:13px">Fail</button></div>
+                        </div>
+
+                        <div style="font-family:'Patrick Hand SC',cursive;font-size:14px;margin:16px 0 6px">COMBAT SIGN-OFF</div>
+                        <sc-for list="{{ manageCombat }}" as="c" hint-placeholder-count="4"><div style="display:flex;align-items:center;gap:9px;border-top:1.5px dashed #c3cdd6;padding:8px 0"><span style="flex:1;font-size:13px">{{ c.t }}</span><sc-if value="{{ c.done }}"><span style="font-size:12px;color:#2f5d8c;white-space:nowrap">✓ signed</span></sc-if><sc-if value="{{ c.pending }}"><button style="background:#6b6b3a;color:#f7f5ef;border:2px solid #55562b;border-radius:8px;padding:4px 11px;cursor:pointer;font-size:12px">Sign off</button></sc-if></div></sc-for>
+
+                        <div style="font-family:'Patrick Hand SC',cursive;font-size:14px;margin:16px 0 6px">INDUCTION (INDOC)</div>
+                        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1.5px dashed #c3cdd6;padding:8px 0"><span style="font-size:13px">Status: Scheduled · Hek 4</span><div style="display:flex;gap:7px"><button style="background:#2f5d8c;color:#f7f5ef;border:2px solid #284f78;border-radius:8px;padding:5px 11px;cursor:pointer;font-size:12px">Mark complete</button><button style="background:#fbfaf5;border:2px solid #3a372f;border-radius:8px;padding:5px 11px;cursor:pointer;font-size:12px">Reschedule</button></div></div>
+
+                        <div style="font-family:'Patrick Hand SC',cursive;font-size:14px;margin:16px 0 6px">INSTRUCTOR NOTES</div>
+                        <div style="border:1.5px solid #b9b4a6;border-radius:9px;background:#f7f5ef;height:54px"></div>
+                      </div>
+                    </div>
+                  </sc-if>
+                </sc-if>
+
+                <!-- ============ ROLES & ACCESS ============ -->
+                <sc-if value="{{ is_roles }}">
+                  <div style="font-family:'Patrick Hand SC',cursive;font-size:30px;line-height:1">ROLES &amp; ACCESS</div>
+                  <div style="color:#6f6a5d;font-size:14px;margin-bottom:12px">Who can see and do what. Each role carries its own permissions across every category &amp; channel.</div>
+                  <sc-if value="{{ showNotes }}"><div style="font-family:'Caveat',cursive;color:#2f5d8c;font-size:18px;margin:0 2px 14px">↳ membership tiers (Non-Citizen → Citizen) plus staff roles (Speaker, Instructor, Archon)</div></sc-if>
+                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:18px">
+                    <sc-for list="{{ roles }}" as="r" hint-placeholder-count="6">
+                      <div style="border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#fbfaf5;padding:14px">
+                        <div style="display:flex;align-items:center;gap:9px;margin-bottom:6px"><span style="{{ r.dotStyle }}"></span><span style="font-family:'Patrick Hand SC',cursive;font-size:17px;flex:1">{{ r.name }}</span><span style="border:1.5px solid #b9b4a6;border-radius:20px;padding:0 9px;font-size:12px;color:#8a8473">{{ r.count }}</span></div>
+                        <div style="font-size:13px;color:#534f45">{{ r.desc }}</div>
+                        <div style="font-size:12px;color:#8a8473;border-top:1.5px dashed #d6d1c3;margin-top:9px;padding-top:7px">Key power: {{ r.power }}</div>
+                      </div>
+                    </sc-for>
+                  </div>
+                  <div style="font-family:'Patrick Hand SC',cursive;font-size:16px;margin-bottom:8px">PERMISSION MATRIX</div>
+                  <div style="border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#fbfaf5;padding:8px;overflow-x:auto">
+                    <div style="min-width:520px">
+                      <div style="display:flex;align-items:center;gap:8px;border-bottom:2px solid #3a372f;padding:9px 8px"><span style="flex:1;min-width:110px;font-family:'Patrick Hand SC',cursive;font-size:13px">ROLE</span><sc-for list="{{ permAreas }}" as="a" hint-placeholder-count="5"><span style="width:88px;text-align:center;font-size:12px;color:#534f45">{{ a }}</span></sc-for></div>
+                      <sc-for list="{{ permRows }}" as="row" hint-placeholder-count="6">
+                        <div style="display:flex;align-items:center;gap:8px;border-top:1.5px dashed #d6d1c3;padding:9px 8px">
+                          <span style="flex:1;min-width:110px;font-size:14px">{{ row.role }}</span>
+                          <sc-for list="{{ row.cells }}" as="cell" hint-placeholder-count="5"><span style="width:88px;text-align:center;font-size:13px"><sc-if value="{{ cell.none }}"><span style="color:#cfcabb">-</span></sc-if><sc-if value="{{ cell.has }}"><span style="color:#34322b">{{ cell.label }}</span></sc-if></span></sc-for>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </div>
+                  <div style="font-size:12px;color:#8a8473;margin-top:10px">View: read only · Vote / File: take part · Enrolled: active cadet · Manage: full control</div>
+                </sc-if>
+
+                <!-- ============ MENU (mobile) ============ -->
+                <sc-if value="{{ is_menu }}">
+                  <div style="font-family:'Patrick Hand SC',cursive;font-size:30px;line-height:1;margin-bottom:4px">MENU</div>
+                  <div style="color:#6f6a5d;font-size:14px;margin-bottom:14px">All of Athens, one tap away.</div>
+                  <div style="border:2px solid #3a372f;border-radius:14px 8px 16px 9px/9px 16px 8px 14px;background:#f7f1e4;padding:13px;margin-bottom:14px;display:flex;align-items:center;gap:11px">
+                    <span style="width:42px;height:42px;border:2px solid #3a372f;border-radius:10px 6px 11px 6px/6px 11px 6px 10px;background:#d8d3c6;flex:none"></span>
+                    <div><div style="font-size:15px">{{ you.name }}</div><span style="border:1.5px solid #c39a3c;background:rgba(195,154,60,.16);color:#7a5e1f;border-radius:20px;padding:1px 9px;font-size:12px">{{ you.tier }} ★</span></div>
+                  </div>
+                  <sc-for list="{{ navGroups }}" as="grp" hint-placeholder-count="5">
+                    <sc-if value="{{ grp.title }}"><div style="font-family:'Patrick Hand SC',cursive;font-size:13px;letter-spacing:1.5px;color:#8a8473;margin:14px 2px 6px">{{ grp.title }}</div></sc-if>
+                    <sc-for list="{{ grp.items }}" as="it" hint-placeholder-count="4">
+                      <button onClick="{{ it.onClick }}" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fbfaf5;border:2px solid #3a372f;border-radius:11px 7px 12px 7px/7px 12px 7px 11px;padding:13px;cursor:pointer;font-size:16px;margin-bottom:8px">
+                        <span style="width:22px;height:22px;border:2px solid #34322b;border-radius:6px 3px 7px 3px/3px 7px 3px 6px;flex:none"></span>
+                        <span style="flex:1">{{ it.label }}</span>
+                        <sc-if value="{{ it.star }}"><span style="color:#c39a3c">★</span></sc-if>
+                        <span style="color:#b3ad9d">›</span>
+                      </button>
+                    </sc-for>
+                  </sc-for>
+                </sc-if>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- BOTTOM NAV (mobile) -->
+          <sc-if value="{{ isMobile }}">
+            <div style="display:flex;border-top:2px solid #3a372f;background:#f1ece0">
+              <sc-for list="{{ bottomNav }}" as="it" hint-placeholder-count="5">
+                <button onClick="{{ it.onClick }}" style="flex:1;position:relative;background:transparent;border:none;padding:9px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font-size:11px;color:#34322b">
+                  <sc-if value="{{ it.active }}"><span style="position:absolute;top:0;left:24%;right:24%;height:3px;background:#2f5d8c;border-radius:3px"></span></sc-if>
+                  <span style="width:20px;height:20px;border:2px solid #34322b;border-radius:6px 3px 7px 3px/3px 7px 3px 6px"></span>
+                  {{ it.label }}
+                </button>
+              </sc-for>
+            </div>
+          </sc-if>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;$preview&quot;: { &quot;width&quot;: 1280, &quot;height&quot;: 880 },
+  &quot;showNotes&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot; },
+  &quot;showAvatars&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot; },
+  &quot;tier&quot;: { &quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;Youth&quot;, &quot;options&quot;: [&quot;Non-citizen&quot;,&quot;Youth&quot;,&quot;Citizen&quot;], &quot;tsType&quot;: &quot;string&quot; }
+}">
+class Component extends DCLogic {
+  state = { screen: 'home', mode: 'desktop', youthView: 'course', selStage: 0, archonView: false };
+
+  renderVals() {
+    const s = this.state.screen;
+    const mode = this.state.mode;
+    const out = {};
+    const ids = ['home','bills','bill','codex','votes','terms','pathway','youth','roles','apps','census','profile','court','case','gazette','activity','medals','leaderboard','menu'];
+    const labels = { home:'Dashboard', bills:'Bills & Proposals', bill:'Bill Detail', codex:'Law Codex', votes:'Voting Records', terms:'Terms & Offices', pathway:'Citizenship Pathway', youth:'Youth Program', roles:'Roles & Access', apps:'Applications', census:'Census', profile:'Profile', court:'Court & Dockets', case:'Case File', gazette:'Official Gazette', activity:'Activity & Points', medals:'Medals & Awards', leaderboard:'Leaderboard & Events', menu:'Menu' };
+    ids.forEach(id => { out['is_'+id] = (s===id); out['go_'+id] = () => this.setState({ screen:id }); });
+    out.go_youth = () => this.setState({ screen:'youth', youthView:'course' });
+
+    out.youthView = this.state.youthView;
+    out.isYouthCourse = this.state.youthView==='course';
+    out.isYouthStage = this.state.youthView==='stage';
+    out.isYouthInstructor = this.state.youthView==='instructor';
+    out.youthCourseActive = out.isYouthCourse || out.isYouthStage;
+    out.setYouthCourse = () => this.setState({ youthView:'course' });
+    out.setYouthInstructor = () => this.setState({ youthView:'instructor' });
+
+    out.isDesktop = mode==='desktop';
+    out.isMobile = mode==='mobile';
+    out.frameWrap = { width:(mode==='desktop'?1200:390)+'px', maxWidth:'100%', margin:'0 auto', transition:'width .18s ease' };
+    out.setDesktop = () => this.setState({ mode:'desktop' });
+    out.setMobile = () => this.setState({ mode:'mobile' });
+    out.screenLabel = labels[s] || '';
+
+    out.isArchon = this.state.archonView;
+    out.notArchon = !this.state.archonView;
+    out.toggleArchon = () => this.setState({ archonView: !this.state.archonView });
+    out.goYouthInstructor = () => this.setState({ screen:'youth', youthView:'instructor' });
+
+    out.showNotes = this.props.showNotes ?? true;
+    out.showAvatars = this.props.showAvatars ?? true;
+    const tier = this.props.tier ?? 'Youth';
+    out.tier = tier;
+    out.you = { name:'Demos of Kerameikos', tier:tier };
+
+    const mk = (id,label,star) => ({ label, onClick: out['go_'+id], active: s===id, star: !!star });
+    const groups = [
+      { title:'', items:[ mk('home','Dashboard') ] },
+      { title:'Governance', items:[ mk('bills','Bills & Proposals'), mk('codex','Law Codex'), mk('votes','Voting Records'), mk('terms','Terms & Offices') ] },
+      { title:'Civic', items:[ mk('pathway','Citizenship Pathway',true), mk('apps','Applications'), mk('census','Census'), mk('profile','My Profile') ] },
+      { title:'Academia', items:[ mk('youth','Youth Program') ] },
+      { title:'Records', items:[ mk('court','Court & Dockets'), mk('gazette','Official Gazette') ] },
+      { title:'Engagement', items:[ mk('activity','Activity & Points'), mk('medals','Medals & Awards'), mk('leaderboard','Leaderboard & Events') ] },
+    ];
+    if (out.isArchon) groups.push({ title:'Administration', admin:true, items:[ mk('roles','Roles & Access') ] });
+    out.navGroups = groups;
+    out.bottomNav = [ mk('home','Home'), mk('bills','Bills'), mk('pathway','Path'), mk('census','Census'), mk('menu','More') ];
+    const cats = [
+      { name:'Governance', blurb:'Bills, laws, votes & offices', items:[ mk('bills','Bills & Proposals'), mk('codex','Law Codex & Constitution'), mk('votes','Voting Records'), mk('terms','Terms & Offices') ] },
+      { name:'Civic', blurb:'Citizenship, applications & rolls', items:[ mk('pathway','Citizenship Pathway ★'), mk('apps','Applications'), mk('census','Census & Directory'), mk('profile','Member Profiles') ] },
+      { name:'Academia', blurb:'The Youth Program & training', items:[ mk('youth','Youth Program'), { label:'Instructor Overview', onClick: out.goYouthInstructor, active:false } ] },
+      { name:'Records', blurb:'Courts & official documents', items:[ mk('court','Court & Dockets'), mk('gazette','Official Gazette') ] },
+      { name:'Engagement', blurb:'Activity, honours & events', items:[ mk('activity','Activity & Points'), mk('medals','Medals & Awards'), mk('leaderboard','Leaderboard & Events') ] },
+    ];
+    if (out.isArchon) cats.push({ name:'Administration', admin:true, blurb:'Roles & site access, Archon only', items:[ mk('roles','Roles & Access') ] });
+    out.categories = cats;
+    out.stats = [ {n:'1,248',l:'Citizens'}, {n:'7',l:'Bills on the floor'}, {n:'3',l:'Open cases'}, {n:'2 days',l:'To next session'} ];
+    out.homeBills = [ {t:'On Harbour Tariffs',st:'Voting',by:'Perikles'}, {t:'Festival of Dionysia Funding',st:'In Debate',by:'Kleon'}, {t:'Citizenship Tenure Reform',st:'Submitted',by:'Solon'} ];
+    out.homeEvents = [ {d:'Hek 3',t:'Senate Session XIV'}, {d:'Hek 9',t:'Archon Election - Nominations'}, {d:'Hek 14',t:'Hoplite Training Op'} ];
+    out.homeGazette = [ {tag:'Decree',t:'Archon proclaims the new trading season'}, {tag:'Minutes',t:'Session XIII record published'}, {tag:'Order',t:'Border watch rotation updated'} ];
+
+    out.tiers = ['Non-citizen','Youth','Citizen','Senator','Elder'];
+    out.pathReqs = [ {t:'Vote in 3 sessions',done:true,prog:'3 / 3'}, {t:'Attend a Senate session',done:true,prog:'done'}, {t:'30 days tenure',done:false,prog:'18 / 30'}, {t:'Earn 50 participation points',done:false,prog:'34 / 50'}, {t:'Complete the Youth Program',done:false,prog:'2 / 5 stages'} ];
+    const dc = out.pathReqs.filter(r=>r.done).length;
+    out.pathDone = dc; out.pathTotal = out.pathReqs.length;
+
+    out.billColumns = [
+      { name:'Submitted', cards:[ {n:'XV',t:'Citizenship Tenure Reform',by:'Solon'}, {n:'XVI',t:'Harbour Watch Funding',by:'Themistokles'} ] },
+      { name:'In Debate', cards:[ {n:'XIV',t:'Festival of Dionysia Funding',by:'Kleon'} ] },
+      { name:'Voting', cards:[ {n:'XIII',t:'On Harbour Tariffs',by:'Perikles'} ] },
+      { name:'Passed', cards:[ {n:'XII',t:'Grain Dole Expansion',by:'Nikias'} ] },
+      { name:'Failed', cards:[ {n:'XI',t:'Ostracism Threshold Change',by:'Alkibiades'} ] },
+    ];
+    out.billTimeline = [ {s:'Submitted',d:'Hek 1',done:true}, {s:'In Debate',d:'Hek 2',done:true}, {s:'Voting',d:'Hek 3',done:true}, {s:'Result',d:'-',pending:true} ];
+    out.billTally = { yea:14, nay:9, abstain:2 };
+    out.billDebate = [ {by:'Perikles',role:'Sponsor'}, {by:'Kleon',role:'Senator'}, {by:'Aspasia',role:'Citizen'} ];
+    out.cosponsors = ['Aristides','Ephialtes'];
+
+    out.codexCats = [ {n:'Constitution',c:1}, {n:'Statutes',c:42}, {n:'Amendments',c:17}, {n:'Decrees',c:88} ];
+    out.codexResults = [ {n:'Art. I',t:'The Assembly & its Powers',tag:'Constitution',d:'Cycle I'}, {n:'Stat. 42',t:'On Harbour Tariffs',tag:'Statute',d:'Cycle IV'}, {n:'Amd. 17',t:'Tenure for Citizenship',tag:'Amendment',d:'Cycle IV'}, {n:'Stat. 38',t:'Grain Dole Expansion',tag:'Statute',d:'Cycle III'} ];
+
+    out.voteBills = ['XII','XIII','XIV','XV'];
+    out.senators = [{n:'Perikles'},{n:'Kleon'},{n:'Nikias'},{n:'Solon'},{n:'Aristides'}];
+    const matrix = [['y','y','n','a'],['n','y','y','y'],['y','n','a','y'],['y','y','y','n'],['a','y','n','y']];
+    out.voteRows = out.senators.map((sn,i) => ({ n:sn.n, votes: matrix[i].map(v => ({ y:v==='y', no:v==='n', ab:v==='a' })) }));
+
+    out.cycle = { name:'Cycle IV - Spring Term', endsIn:'23 days', election:'Hek 9' };
+    out.offices = [ {seat:'Archon - Head of State',who:'Perikles',left:'23 days'}, {seat:'Strategos - General',who:'Themistokles',left:'23 days'}, {seat:'Senator - Seat A',who:'Kleon',left:'10 days'}, {seat:'Senator - Seat B',who:'Nikias',left:'31 days'}, {seat:'Magistrate',who:'Solon',left:'52 days'}, {seat:'Censor',who:'Aristides',left:'5 days'} ];
+
+    // ---------- CIVIC ----------
+    out.tierIndex = Math.max(0, out.tiers.indexOf(tier));
+    out.advanceQueue = [ {n:'Lysandros',from:'Youth',to:'Citizen',met:'5 / 5'}, {n:'Theano',from:'Non-citizen',to:'Youth',met:'3 / 3'}, {n:'Glaukon',from:'Youth',to:'Citizen',met:'4 / 5'} ];
+    out.formTypes = [ {t:'Citizenship Application',d:'For Youth ready to advance to full Citizen',est:'~5 min'}, {t:'Youth Program',d:'Enrol in the five-stage course to citizenship',est:'~3 min'}, {t:'Department / Office Post',d:'Apply to serve in a magistracy or guild',est:'~7 min'} ];
+    out.myApps = [ {t:'Citizenship Application',st:'In Review',d:'filed Hek 1'}, {t:'Youth Program',st:'Approved',d:'Cycle III'} ];
+    out.reviewQueue = [ {n:'Lysandros',t:'Citizenship',d:'Hek 2'}, {n:'Theano',t:'Youth Program',d:'Hek 2'}, {n:'Glaukon',t:'Magistrate Clerk',d:'Hek 1'} ];
+    out.censusCount = '1,248';
+    out.members = [ {n:'Perikles',tier:'Elder',joined:'Cycle I',medals:5}, {n:'Kleon',tier:'Senator',joined:'Cycle I',medals:3}, {n:'Aspasia',tier:'Citizen',joined:'Cycle II',medals:2}, {n:'Solon',tier:'Citizen',joined:'Cycle II',medals:4}, {n:'Theano',tier:'Youth',joined:'Cycle IV',medals:0}, {n:'Glaukon',tier:'Youth',joined:'Cycle IV',medals:1}, {n:'Nikias',tier:'Senator',joined:'Cycle I',medals:3}, {n:'Demos of Kerameikos',tier:'Youth',joined:'Cycle III',medals:1} ];
+    out.profileStats = [ {n:'34',l:'Points'}, {n:'12',l:'Bills voted'}, {n:'5',l:'Sessions'}, {n:'1',l:'Medal'} ];
+    out.termHistory = [ {role:'Youth Representative',when:'Cycle III-IV'}, {role:'Census Clerk (intern)',when:'Cycle III'} ];
+    out.profileVotes = [ {t:'On Harbour Tariffs',v:'Yea'}, {t:'Grain Dole Expansion',v:'Yea'}, {t:'Ostracism Threshold',v:'Nay'} ];
+    out.profileOffices = ['Youth Rep','Census Clerk'];
+
+    // ---------- RECORDS ----------
+    out.dockets = [ {n:'C-31',t:'Demos v. Harbour Guild',type:'Civil',st:'Hearing',mag:'Solon'}, {n:'C-30',t:'Polis v. Alkibiades',type:'Conduct',st:'Filed',mag:'-'}, {n:'C-29',t:'Kleon v. Nikias',type:'Defamation',st:'Decided',mag:'Aristides'} ];
+    out.rulings = [ {n:'R-118',t:'On the Grain Tax Dispute',d:'Cycle IV'}, {n:'R-117',t:'Guild Membership Rights',d:'Cycle III'}, {n:'R-116',t:'Boundary of the Agora',d:'Cycle III'} ];
+    out.caseTimeline = [ {s:'Filed',d:'Hek 1',done:true}, {s:'Parties notified',d:'Hek 2',done:true}, {s:'Hearing',d:'Hek 5',pending:true}, {s:'Ruling',d:'-',pending:true} ];
+    out.caseSections = ['Complaint','Parties & Representation','Evidence & Exhibits','Hearing Schedule'];
+    out.gazetteTypes = ['All','Executive Orders','Minutes','Announcements','Proclamations'];
+    out.gazetteFeed = [ {tag:'Order',t:'Archon proclaims the new trading season',by:'Office of the Archon',d:'Hek 2'}, {tag:'Minutes',t:'Senate Session XIII - official record',by:'Clerk of the Senate',d:'Hek 1'}, {tag:'Notice',t:'Border watch rotation updated',by:'Strategos',d:'Hek 1'}, {tag:'Decree',t:'Festival of Dionysia dates confirmed',by:'Office of the Archon',d:'Skiro 28'} ];
+
+    // ---------- ENGAGEMENT ----------
+    out.actPoints = 34; out.actRank = '#86 of 1,248';
+    out.earnRules = [ {t:'Vote on a bill',p:'+5'}, {t:'Attend a Senate session',p:'+10'}, {t:'Speak in a debate',p:'+3'}, {t:'Serve on a jury',p:'+8'}, {t:'Earn a medal',p:'+15'} ];
+    out.actHistory = [ {t:'Voted on Bill XIII',p:'+5',d:'Hek 3'}, {t:'Attended Session XIII',p:'+10',d:'Hek 1'}, {t:'Spoke in debate',p:'+3',d:'Hek 1'}, {t:'Joined Youth Program',p:'+5',d:'Cycle III'} ];
+    out.myRibbons = [ {n:'First Vote',d:'Cycle III'} ];
+    out.medalCatalog = [ {n:'First Vote',crit:'Cast your first vote',got:true}, {n:'Orator',crit:'Speak in 10 debates',got:false}, {n:'Faithful Citizen',crit:'Attend 12 sessions',got:false}, {n:'Lawgiver',crit:'Author a passed bill',got:false}, {n:'Hoplite',crit:'Complete a training op',got:false}, {n:'Censor’s Star',crit:'Serve a full term',got:false} ];
+    out.recentMedals = [ {who:'Perikles',n:'Lawgiver'}, {who:'Aspasia',n:'Orator'}, {who:'Solon',n:'Faithful Citizen'} ];
+    out.ranking = [ {r:'1',n:'Perikles',p:412}, {r:'2',n:'Kleon',p:388}, {r:'3',n:'Aspasia',p:351}, {r:'4',n:'Solon',p:330}, {r:'5',n:'Nikias',p:298} ];
+    out.myRank = { r:'86', n:'You - Demos', p:34 };
+    out.eventsList = [ {d:'Hek 3',t:'Senate Session XIV',type:'Session'}, {d:'Hek 9',t:'Archon Election - Nominations',type:'Election'}, {d:'Hek 14',t:'Hoplite Training Op',type:'Training'}, {d:'Hek 20',t:'Festival of Dionysia',type:'Festival'} ];
+
+    // ---------- YOUTH PROGRAM ----------
+    const stages = [
+      { n:'I', t:'Orientation & Oath', kind:'Lesson + Quiz', hasInfo:true, hasQuiz:true, hasTest:false, combat:false, status:'done', mark:'Pass · 92' },
+      { n:'II', t:'Basic Combat Drill', kind:'In-game · instructor-verified', combat:true, status:'active', checkDone:2, checkTotal:4 },
+      { n:'III', t:'Law & Governance', kind:'Lesson + Quiz + Test', hasInfo:true, hasQuiz:true, hasTest:true, combat:false, status:'locked' },
+      { n:'IV', t:'Advanced Combat Trial', kind:'In-game · instructor-verified', combat:true, status:'locked', checkDone:0, checkTotal:5 },
+      { n:'V', t:'Final Examination', kind:'Proctored Test', hasInfo:false, hasQuiz:false, hasTest:true, combat:false, status:'locked' },
+    ];
+    stages[1].checklist = [ {t:'Attend a live combat session',done:true,by:'Instr. Lykos',d:'Hek 2'}, {t:'Demonstrate block & parry',done:true,by:'Instr. Lykos',d:'Hek 2'}, {t:'Win a 1v1 spar',done:false}, {t:'Pass the formation drill',done:false} ];
+    stages[3].checklist = [ {t:'Clear the obstacle gauntlet',done:false}, {t:'Lead a 3-hoplite formation',done:false}, {t:'Win 2 of 3 spars',done:false}, {t:'Demonstrate ranged accuracy',done:false}, {t:'Pass the endurance march',done:false} ];
+    stages.forEach((st,i) => { st.academic = !st.combat; st.isDone = st.status==='done'; st.isActive = st.status==='active'; st.isLocked = st.status==='locked'; st.open = () => this.setState({ youthView:'stage', selStage:i }); if (st.checklist) st.checklist.forEach(c => c.pending = !c.done); });
+    out.youthStages = stages;
+    out.youthDoneCount = stages.filter(x => x.isDone).length;
+    out.selStage = stages[this.state.selStage || 0];
+    out.selChecklist = (out.selStage && out.selStage.checklist) || [];
+    out.manageCombat = stages[1].checklist;
+    out.quizQuestions = [ {q:'Who may vote in the Assembly?', opts:['Any visitor to the polis','Citizens & ranks above','Only the Archon']}, {q:'How does a bill become law?', opts:['By decree of the Archon','Submit → debate → vote → pass','By random lot']}, {q:'What is ostracism?', opts:['A civic festival','Banishment by public vote','A tax on harbours']} ];
+    out.batchInfo = { name:'Batch IV', leader:'Glaukon', count:9, stage:'Stage II', onTrack:7, stragglers:2, cohort:'Cycle IV' };
+    out.batchList = [ {n:'Batch IV', meta:'9 cadets · Stage II', active:true}, {n:'Batch III', meta:'graduated', active:false}, {n:'Batch V', meta:'forming · 4', active:false} ];
+    out.youthStats = [ {n:'9',l:'Cadets in batch'}, {n:'7',l:'On track'}, {n:'2',l:'Stragglers'}, {n:'Stage II',l:'Batch is on'} ];
+    const cadetsRaw = [
+      { n:'Glaukon', stages:['done','active','locked','locked','locked'], at:'Stage II', lead:true },
+      { n:'Theano', stages:['done','active','locked','locked','locked'], at:'Stage II' },
+      { n:'Demos', stages:['done','active','locked','locked','locked'], at:'Stage II' },
+      { n:'Kallias', stages:['done','active','locked','locked','locked'], at:'Stage II' },
+      { n:'Iris', stages:['done','active','locked','locked','locked'], at:'Stage II' },
+      { n:'Niko', stages:['done','active','locked','locked','locked'], at:'Stage II' },
+      { n:'Phaedra', stages:['done','active','locked','locked','locked'], at:'Stage II' },
+      { n:'Myrto', stages:['active','locked','locked','locked','locked'], at:'Stage I', straggler:true },
+      { n:'Lysandros', stages:['active','locked','locked','locked','locked'], at:'Stage I', straggler:true },
+    ];
+    out.cadets = cadetsRaw.map(c => ({ n:c.n, at:c.at, lead:!!c.lead, straggler:!!c.straggler, cells: c.stages.map(x => ({ done:x==='done', active:x==='active', locked:x==='locked' })) }));
+    out.manageMarks = [ {stage:'Stage I - Orientation Quiz', score:'92 / 100', state:'Passed'}, {stage:'Stage III - Governance Test', score:'-', state:'Not yet sat'} ];
+
+    // ---------- ROLES & ACCESS ----------
+    out.roles = [
+      { name:'Non-Citizen', dot:'#b3ad9d', count:'312', desc:'Visitors & new applicants', power:'Read public areas only' },
+      { name:'Youth', dot:'#c39a3c', count:'14', desc:'Enrolled in the Youth Program', power:'Course & training channels' },
+      { name:'Batch Leader', dot:'#8a93a0', count:'3', desc:'Lead youth of a cadet batch', power:'Coordinate batch, report to instructors' },
+      { name:'Citizen', dot:'#2f5d8c', count:'1,248', desc:'Full members of the polis', power:'Vote, propose & file cases' },
+      { name:'Speaker', dot:'#9c6b3f', count:'3', desc:'Chairs the Assembly', power:'Open/close votes, run debate' },
+      { name:'Instructor', dot:'#6b6b3a', count:'6', desc:'Run the Youth Program', power:'Mark, verify combat, give indocs' },
+      { name:'Archon', dot:'#b5532f', count:'1', desc:'Head of state · administrator', power:'Full administrative control' },
+    ];
+    out.roles.forEach(r => { r.dotStyle = { width:'14px', height:'14px', borderRadius:'50%', background:r.dot, border:'1.5px solid #3a372f', flexShrink:0 }; });
+    out.permAreas = ['Bills & Voting','Courts','Youth Program','Census','Admin'];
+    const permRaw = [
+      { role:'Non-Citizen', p:['-','-','-','View','-'] },
+      { role:'Youth', p:['View','View','Enrolled','View','-'] },
+      { role:'Batch Leader', p:['View','View','Lead batch','View','-'] },
+      { role:'Citizen', p:['Vote','File','-','View','-'] },
+      { role:'Speaker', p:['Manage','View','-','View','-'] },
+      { role:'Instructor', p:['Vote','View','Manage','View','-'] },
+      { role:'Archon', p:['Manage','Manage','Manage','Manage','Manage'] },
+    ];
+    out.permRows = permRaw.map(r => ({ role:r.role, cells: r.p.map(x => ({ label:x, none:x==='-', has:x!=='-' })) }));
+
+    out.pathReqs.forEach(r => r.pending = !r.done);
+    out.medalCatalog.forEach(m => m.locked = !m.got);
+
+    return out;
+  }
+}
+</script>
+</body>
+</html>
